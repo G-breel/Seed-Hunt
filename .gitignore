@@ -1,0 +1,38 @@
+# Secrets
+.env
+*.env.*
+
+# Backups (file rbxl besar)
+backups/
+
+# Wally packages
+Packages/
+wally.lock
+
+# Rojo build output
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+
+# Node
+node_modules/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Imports besar (aset 3D, audio) — commit ikon kecil saja
+imports/model/*.fbx
+imports/model/*.gltf
+imports/model/*.glb
+imports/audio/
+imports/texture/*.png
+imports/texture/*.webp
+
+# Claude internal
+.claude/settings.local.json

@@ -1,0 +1,216 @@
+--!strict
+-- ServerScriptService.SeedHunt.Garden: lahan pemain, tanam, panen, upgrade kapasitas.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Soil = require(ReplicatedStorage.Shared.Soil)
+local Data = require(script.Parent.Data)
+local Remotes = require(script.Parent.Remotes)
+
+local Garden = {}
+
+local lahans: { any } = {}
+for i = 1, Config.LahanCount do
+	local model: any = workspace:WaitForChild("Lahan" .. i)
+	model:WaitForChild("Base")
+	model:WaitForChild("Soil")
+	model:WaitForChild("Spawn")
+	model:WaitForChild("Sign"):WaitForChild("SignGui"):WaitForChild("Label")
+	if not model:FindFirstChild("Plants") then
+		local folder = Instance.new("Folder")
+		folder.Name = "Plants"
+		folder.Parent = model
+	end
+	lahans[i] = model
+end
+
+-- Data tanaman Base-local, jadi semua lahan harus punya tanah yang sama persis.
+local rects, top = Soil.rects(lahans[1])
+for _, model in lahans do
+	local other, otherTop = Soil.rects(model)
+	assert(#other == #rects and math.abs(otherTop - top) <= 0.01, "Soil beda: " .. model.Name)
+	for i, a in rects do
+		local b = other[i]
+		assert(math.abs(a.cx - b.cx) <= 0.01 and math.abs(a.cz - b.cz) <= 0.01
+			and math.abs(a.hx - b.hx) <= 0.01 and math.abs(a.hz - b.hz) <= 0.01, "Soil beda: " .. model.Name)
+	end
+end
+
+local owned: { [Player]: any } = {}
+local rng = Random.new()
+
+-- Berat relatif sama untuk semua bibit: 1% raksasa, 6% besar.
+local function rollWeight(rng: Random): number
+	local r = rng:NextNumber()
+	local w = if r < 0.01 then rng:NextNumber(2.5, 3.5) elseif r < 0.07 then rng:NextNumber(1.5, 2.4) else rng:NextNumber(0.8, 1.2)
+	return math.floor(w * 100 + 0.5) / 100
+end
+do
+	local seeded, sum = Random.new(1), 0
+	for _ = 1, 100000 do
+		sum += Config.BandFactor[Config.Band(rollWeight(seeded))]
+	end
+	assert(math.abs(sum / 100000 - 1.05) <= 0.02, "rata-rata BandFactor salah")
+end
+
+local function addReplica(model: any, key: string, entry: any)
+	local plant = Instance.new("Folder")
+	plant.Name = key
+	plant:SetAttribute("s", entry.s)
+	plant:SetAttribute("t", entry.t)
+	plant:SetAttribute("g", Config.Seeds[entry.s].grow)
+	plant:SetAttribute("x", entry.x)
+	plant:SetAttribute("z", entry.z)
+	plant:SetAttribute("m", Config.MutKey(entry.m))
+	plant:SetAttribute("w", entry.w or 1)
+	plant.Parent = model.Plants
+end
+
+local function setFree(model: any)
+	model:SetAttribute("owner", 0)
+	model.Sign.SignGui.Label.Text = "Kosong"
+	model.Plants:ClearAllChildren()
+end
+
+for _, model in lahans do setFree(model) end
+
+local function toSpawn(player: Player, model: any, character: Model)
+	if not character:WaitForChild("HumanoidRootPart", 10) then return end
+	if not character:IsDescendantOf(workspace) then character.AncestryChanged:Wait() end
+	task.wait() -- biarkan penempatan bawaan Roblox selesai dulu
+	if model:GetAttribute("owner") == player.UserId and character.Parent then
+		character:PivotTo(model.Spawn.CFrame + Vector3.new(0, 3, 0))
+	end
+end
+
+-- Sinkron (tanpa yield). nil = semua lahan terisi.
+function Garden.assign(player: Player): number?
+	for i, model in lahans do
+		if model:GetAttribute("owner") == 0 then
+			owned[player] = model
+			model:SetAttribute("owner", player.UserId)
+			model.Sign.SignGui.Label.Text = "Kebun " .. player.DisplayName
+			player:SetAttribute("lahan", i)
+			player.CharacterAdded:Connect(function(character)
+				if owned[player] == model then toSpawn(player, model, character) end
+			end)
+			if player.Character then task.spawn(toSpawn, player, model, player.Character) end
+			return i
+		end
+	end
+	return nil
+end
+
+function Garden.bind(player: Player, data: any)
+	local model = owned[player]
+	if not model then return end
+	local off = os.time() - data.lastSeen
+	local skipped = if data.lastSeen > 0 and off > Config.OfflineCap then off - Config.OfflineCap else 0
+	for k, entry in data.plants do
+		if not Config.Seeds[entry.s] then
+			data.plants[k] = nil
+		else
+			entry.t += skipped
+			addReplica(model, k, entry)
+		end
+	end
+end
+
+function Garden.unbind(player: Player)
+	local model = owned[player]
+	if not model then return end
+	owned[player] = nil
+	player:SetAttribute("lahan", nil)
+	setFree(model)
+end
+
+-- Dipanggil Weather; hanya tanaman pemain online.
+function Garden.weatherTick(mutId: string, p: number)
+	for player, model in owned do
+		local data = Data.get(player)
+		if not data then continue end
+		for key, entry in data.plants do
+			if rng:NextNumber() < p and Config.AddMut(entry, mutId) then
+				local replica = model.Plants:FindFirstChild(key)
+				if replica then replica:SetAttribute("m", Config.MutKey(entry.m)) end
+				Remotes.mutated(player, tonumber(key) :: number, mutId)
+			end
+		end
+	end
+end
+
+local function isCoord(v: any): boolean
+	return typeof(v) == "number" and v == v and math.abs(v) <= 100
+end
+assert(not isCoord(0 / 0) and not isCoord(math.huge) and not isCoord("1") and isCoord(-12.5))
+
+Remotes.handle("Plant", function(player, data, x: any, z: any, seedId: any)
+	if not isCoord(x) or not isCoord(z) then return false, "bad" end
+	local px, pz = Soil.round(x), Soil.round(z)
+	if typeof(seedId) ~= "string" or not Config.Seeds[seedId] then return false, "bad" end
+	local have = data.seeds[seedId] or 0
+	if have < 1 then return false, "noseed" end
+	if Remotes.count(data.plants) >= Config.CapFor(data.capLevel) then return false, "cap" end
+	local spot = Soil.check(rects, data.plants, px, pz)
+	if spot then return false, spot end
+	local model = owned[player]
+	if not model then return false, "notready" end
+	if not Remotes.near(player, Soil.world(model, top, px, pz), Config.UseDistance) then return false, "far" end
+
+	data.seeds[seedId] = if have > 1 then have - 1 else nil
+	local key = tostring(data.nextPlant)
+	data.nextPlant += 1
+	local entry: any = { x = px, z = pz, s = seedId, t = os.time(), w = rollWeight(rng) }
+	local r = rng:NextNumber()
+	if r < Config.ChancePelangi then
+		Config.AddMut(entry, "pelangi")
+	elseif r < Config.ChancePelangi + Config.ChanceEmas then
+		Config.AddMut(entry, "emas")
+	end
+	data.plants[key] = entry
+	addReplica(model, key, data.plants[key])
+	Remotes.step(data, 0)
+	Remotes.push(player)
+	return true
+end)
+
+Remotes.handle("Harvest", function(player, data, id: any)
+	if not Remotes.isInt(id, 1, 2 ^ 31) then return false, "bad" end
+	local key = tostring(id)
+	local entry = data.plants[key]
+	if not entry then return false, "empty" end
+	local seedId = entry.s
+	if os.time() - entry.t < Config.Seeds[seedId].grow then return false, "notripe" end
+	local mutations = entry.m
+	if not mutations and not data.firstMut and data.harvests >= 4 then mutations = { basah = true } end -- mutasi pertama dijamin
+	local w = entry.w or 1
+	local hkey = Config.HarvestKey(seedId, Config.MutKey(mutations), Config.Band(w))
+	local have = data.harvest[hkey] or 0
+	if have >= Config.MaxStacks or (have == 0 and Remotes.count(data.harvest) >= Config.MaxStacks) then return false, "max" end
+	local model = owned[player]
+	if not model then return false, "notready" end
+	if not Remotes.near(player, Soil.world(model, top, entry.x, entry.z), Config.UseDistance) then return false, "far" end
+
+	data.harvest[hkey] = have + 1
+	if mutations then data.firstMut = true end
+	data.plants[key] = nil
+	data.harvests += 1
+	local replica = model.Plants:FindFirstChild(key)
+	if replica then replica:Destroy() end
+	Remotes.step(data, 1)
+	Remotes.push(player)
+	return true, hkey, w
+end)
+
+Remotes.handle("Upgrade", function(player, data)
+	if data.capLevel >= Config.MaxCapLevel then return false, "max" end
+	local cost = Config.CapCost(data.capLevel + 1)
+	if data.coins < cost then return false, "money" end
+
+	data.coins -= cost
+	data.capLevel += 1
+	Remotes.push(player)
+	return true, Config.CapFor(data.capLevel)
+end)
+
+return Garden
