@@ -13,7 +13,7 @@ local goal = Instance.new("Attachment")
 goal.Name = "TutorialGoal"
 goal.Parent = workspace.Terrain
 
-local start = Instance.new("Attachment")
+local start: Attachment? = nil
 
 local beam = Instance.new("Beam")
 beam.Color = ColorSequence.new(Color3.fromHex("FF9A3C"))
@@ -86,8 +86,7 @@ while true do
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local point = target()
 	if root and point then
-		-- karakter baru setelah respawn membawa attachment lama ikut hancur
-		if start.Parent ~= root then
+		if not start or start.Parent ~= root then
 			local new = Instance.new("Attachment")
 			new.Parent = root
 			start = new

@@ -105,8 +105,12 @@ function Remotes.push(player: Player, notice: string?)
 		notice = "freeSeed"
 	end
 	local stats = player:FindFirstChild("leaderstats")
-	local koin = stats and stats:FindFirstChild("Koin")
-	if koin and koin:IsA("IntValue") then koin.Value = data.coins end
+	if stats then
+		local koin = stats:FindFirstChild("Koin")
+		if koin and koin:IsA("IntValue") then koin.Value = data.coins end
+		local diamond = stats:FindFirstChild("Diamond")
+		if diamond and diamond:IsA("IntValue") then diamond.Value = data.diamonds end
+	end
 	stateEvent:FireClient(player, Remotes.snapshot(player, data), notice)
 end
 

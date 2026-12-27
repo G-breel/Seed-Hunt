@@ -76,7 +76,12 @@ for _, model in lahans do setFree(model) end
 
 local function toSpawn(player: Player, model: any, character: Model)
 	if not character:WaitForChild("HumanoidRootPart", 10) then return end
-	if not character:IsDescendantOf(workspace) then character.AncestryChanged:Wait() end
+	if not player.Parent then return end
+	if not character:IsDescendantOf(workspace) then
+		local t = os.clock()
+		repeat task.wait() until character:IsDescendantOf(workspace) or not player.Parent or os.clock() - t > 10
+		if not character:IsDescendantOf(workspace) then return end
+	end
 	task.wait() -- biarkan penempatan bawaan Roblox selesai dulu
 	if model:GetAttribute("owner") == player.UserId and character.Parent then
 		character:PivotTo(model.Spawn.CFrame + Vector3.new(0, 3, 0))

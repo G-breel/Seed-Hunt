@@ -40,8 +40,8 @@ Remotes.handle("Sell", function(player, data)
 			total += value * n
 			local _, m = Config.ParseKey(key)
 			if next(m) then mutated += n end
-			data.harvest[key] = nil
 		end
+		data.harvest[key] = nil -- juga bersihkan key bibit yang sudah dipensiunkan
 	end
 	if total == 0 then return false, "nothing" end
 

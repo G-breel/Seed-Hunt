@@ -5,6 +5,7 @@ local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Garden = require(script.Parent.Garden)
+local LiveConfig = require(script.Parent.LiveConfig)
 
 local function current(): any
 	-- Studio saja: paksa cuaca lewat workspace:SetAttribute("forceWeather", "Hujan")
@@ -24,6 +25,7 @@ task.spawn(function()
 		task.wait(1)
 		local weather = current()
 		ReplicatedStorage:SetAttribute("weather", if weather then weather.id else "")
+		if not LiveConfig.flag("WeatherEnabled") then weather = nil end
 		if weather ~= active then
 			active, nextTick = weather, os.clock() + Config.WeatherTick
 		elseif weather and os.clock() >= nextTick then

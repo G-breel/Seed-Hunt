@@ -397,13 +397,14 @@ local function plantAt(x: number?, z: number?)
 	end
 end
 
--- Klik tombol HUD tidak boleh tembus jadi menanam. point = koordinat viewport.
-local function onButton(point: Vector2): boolean
+-- Klik tombol HUD tidak boleh tembus jadi menanam.
+-- viewport=true: koordinat sudah viewport (TouchTapInWorld); false: screen coords (GetMouseLocation).
+local function onButton(point: Vector2, viewport: boolean?): boolean
 	local gui = player:FindFirstChildOfClass("PlayerGui")
 	if not gui then
 		return false
 	end
-	local p = point - GuiService:GetGuiInset()
+	local p = if viewport then point else point - GuiService:GetGuiInset()
 	for _, object in gui:GetGuiObjectsAtPosition(p.X, p.Y) do
 		if object.Visible and (object.Active or object:IsA("GuiButton")) then
 			return true
@@ -427,7 +428,7 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 end)
 
 UserInputService.TouchTapInWorld:Connect(function(screen, processedByUI)
-	if processedByUI or onButton(screen) then
+	if processedByUI or onButton(screen, true) then
 		return
 	end
 	local x, z = aimScreen(screen)

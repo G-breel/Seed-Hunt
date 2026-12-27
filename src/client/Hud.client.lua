@@ -76,6 +76,7 @@ local top = make("Frame", {
 	Position = UDim2.new(0.5, 0, 0, 6),
 	Size = UDim2.fromOffset(340, 54),
 	BackgroundColor3 = CREAM,
+	Active = true,
 }, root)
 round(top, 27)
 stroke(top, ORANGE, 3)
@@ -149,6 +150,7 @@ local hint = label({
 	TextSize = 15,
 	TextWrapped = true,
 	Visible = false,
+	Active = true,
 }, root)
 round(hint, 12)
 make("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, hint)
@@ -164,6 +166,7 @@ local banner = label({
 	Font = Enum.Font.FredokaOne,
 	TextScaled = true,
 	Visible = false,
+	Active = true,
 }, root)
 round(banner, 12)
 local bannerBorder = stroke(banner, ORANGE, 2)

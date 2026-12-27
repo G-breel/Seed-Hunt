@@ -7,6 +7,8 @@ local Remotes = require(script.Parent.Remotes)
 local Garden = require(script.Parent.Garden)
 require(script.Parent.Shop)
 require(script.Parent.Weather)
+local Admin = require(script.Parent.Admin)
+Admin.init()
 
 local function onJoin(player: Player)
 	if player:GetAttribute("lahan") then return end
@@ -20,10 +22,15 @@ local function onJoin(player: Player)
 	local koin = Instance.new("IntValue")
 	koin.Name = "Koin"
 	koin.Parent = stats
+	local diamond = Instance.new("IntValue")
+	diamond.Name = "Diamond"
+	diamond.Parent = stats
 	stats.Parent = player
 
 	local data = Data.load(player)
 	if not data or not player.Parent then return end
+	koin.Value = data.coins
+	diamond.Value = data.diamonds
 	Garden.bind(player, data)
 	Remotes.push(player)
 end
