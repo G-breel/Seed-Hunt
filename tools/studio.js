@@ -12,7 +12,8 @@ const rpc=(method,params,ms=600000)=>new Promise((res,rej)=>{const n=++id;wait[n
  p.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n');
  await new Promise(r=>setTimeout(r,4000));
  const st=await rpc('tools/call',{name:'list_roblox_studios',arguments:{}});
- const sid=JSON.parse(st.result.content[0].text).studios[0]?.id;
+ const studios=JSON.parse(st.result.content[0].text).studios;
+ const sid=(studios.find(s=>s.mode!=='Unavailable')||studios[0])?.id;
  const file=process.argv[2];
  for(const c of JSON.parse(fs.readFileSync(file,'utf8'))){
   if(c.list){const r=await rpc('tools/list',{});for(const t of r.result.tools.filter(t=>(c.list.includes(t.name)||c.list[0]==='*')))console.log(t.name,JSON.stringify(t.inputSchema));continue}

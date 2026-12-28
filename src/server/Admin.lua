@@ -1,4 +1,7 @@
 --!strict
+-- DIFF (AG-R1 Fix #6 & #7):
+-- 1) cmdReset: ikut mereset field skema v3 (loginStreak, lastLogin, items, pending, purchases).
+-- 2) cmdBan: cek findOnline(targetName, admin) lebih dulu sebelum resolveUserId() agar target online / Studio Test tidak salah resolve.
 -- ServerScriptService.SeedHunt.Admin: perintah /adm untuk admin game.
 -- Berdasarkan draft AG, diintegrasikan oleh Claude Code.
 local Players = game:GetService("Players")
@@ -127,6 +130,11 @@ local function cmdReset(admin: Player, args: { string })
 	data.harvests = 0
 	data.firstMut = false
 	data.tutorial = 0
+	data.items = {}
+	data.pending = {}
+	data.purchases = {}
+	data.loginStreak = 0
+	data.lastLogin = ""
 
 	local lahanIdx = target:GetAttribute("lahan")
 	if typeof(lahanIdx) == "number" then
@@ -141,10 +149,12 @@ end
 local function cmdBan(admin: Player, args: { string })
 	local targetName = args[2]
 	if not targetName then reply(admin, "Format: /adm ban <player|userId> [alasan]"); return end
-	local uid, label = resolveUserId(targetName)
-	if not uid then
-		local online = findOnline(targetName, admin)
-		if online then uid, label = online.UserId, online.Name end
+	local online = findOnline(targetName, admin)
+	local uid: number?, label: string? = nil, nil
+	if online then
+		uid, label = online.UserId, online.Name
+	else
+		uid, label = resolveUserId(targetName)
 	end
 	if not uid then reply(admin, "Tidak ditemukan: " .. targetName); return end
 	if ALLOWLIST[uid] then reply(admin, "Tidak bisa ban admin"); return end

@@ -1,0 +1,313 @@
+Key,Source,Context,Example,id,en
+err_money,chatgpt-strings,UI Dasar,Not enough coins!,Koin kurang!,Not enough coins!
+err_cap,chatgpt-strings,UI Dasar,All plots full!,Petak penuh!,All plots full!
+err_noseed,chatgpt-strings,UI Dasar,Pick a seed first.,Pilih bibit dulu.,Pick a seed first.
+err_notready,chatgpt-strings,UI Dasar,Not ready to harvest.,Belum siap panen.,Not ready to harvest.
+err_far,chatgpt-strings,UI Dasar,Come a little closer!,"Mendekat dulu, ya!",Come a little closer!
+err_stock,chatgpt-strings,UI Dasar,Out of stock!,Stok habis!,Out of stock!
+err_max,chatgpt-strings,UI Dasar,Bag full!,Tas penuh!,Bag full!
+err_bad,chatgpt-strings,UI Dasar,Invalid selection.,Pilihan tidak valid.,Invalid selection.
+err_nothing,chatgpt-strings,UI Dasar,Nothing to sell yet.,Belum ada yang bisa dijual.,Nothing to sell yet.
+act_harvest,chatgpt-strings,UI Dasar,Harvest,Panen,Harvest
+act_upgrade,chatgpt-strings,UI Dasar,Add 3 plots — 300 coins,Tambah {n} petak — {cost} koin,Add {n} plots — {cost} coins
+act_sell,chatgpt-strings,UI Dasar,Sell All,Jual Semua,Sell All
+obj_ready,chatgpt-strings,UI Dasar,Ready to harvest!,Siap panen!,Ready to harvest!
+obj_noseed,chatgpt-strings,UI Dasar,Pick a seed first,Pilih bibit dulu,Pick a seed first
+hud_bag,chatgpt-strings,UI Dasar,Bag (3),Tas ({n}),Bag ({n})
+hud_plants,chatgpt-strings,UI Dasar,4/10 crops,{planted}/{cap} tanaman,{planted}/{cap} crops
+hud_capmax,chatgpt-strings,UI Dasar,Max Plots!,Petak Maks!,Max Plots!
+tut_0,chatgpt-strings,UI Dasar,Buy seeds at the shop!,Beli bibit di Toko!,Buy seeds at the shop!
+tut_1,chatgpt-strings,UI Dasar,Harvest your crops!,Panen tanamanmu!,Harvest your crops!
+tut_2,chatgpt-strings,UI Dasar,Sell crops at the stall!,Jual panen di Lapak!,Sell crops at the stall!
+tut_3,chatgpt-strings,UI Dasar,Buy more seeds!,Beli bibit lagi!,Buy more seeds!
+bag_title,chatgpt-strings,UI Dasar,Harvest Bag,Tas Panen,Harvest Bag
+bag_empty,chatgpt-strings,UI Dasar,No crops yet,Belum ada panenan,No crops yet
+bag_value,chatgpt-strings,UI Dasar,3 coins,{n} koin,{n} coins
+seed_Wortel,chatgpt-strings,UI Dasar,Carrot,Wortel,Carrot
+seed_Tomat,chatgpt-strings,UI Dasar,Tomato,Tomat,Tomato
+seed_Jagung,chatgpt-strings,UI Dasar,Corn,Jagung,Corn
+seed_Stroberi,chatgpt-strings,UI Dasar,Strawberry,Stroberi,Strawberry
+seed_Labu,chatgpt-strings,UI Dasar,Pumpkin,Labu,Pumpkin
+seed_Semangka,chatgpt-strings,UI Dasar,Watermelon,Semangka,Watermelon
+seed_Cabai,chatgpt-strings,UI Dasar,Chili Pepper,Cabai,Chili Pepper
+mut_basah,chatgpt-strings,UI Dasar,Wet,Basah,Wet
+mut_beku,chatgpt-strings,UI Dasar,Frozen,Beku,Frozen
+mut_listrik,chatgpt-strings,UI Dasar,Electric,Listrik,Electric
+mut_emas,chatgpt-strings,UI Dasar,Golden,Emas,Golden
+mut_pelangi,chatgpt-strings,UI Dasar,Rainbow,Pelangi,Rainbow
+mut_harvest,chatgpt-strings,UI Dasar,"Carrot: Golden, Giant!",{seed}: {mutations}!,{seed}: {mutations}!
+mut_weather,chatgpt-strings,UI Dasar,Weather bonus: 3× Golden!,{n}× {mutation} dari cuaca!,Weather bonus: {n}× {mutation}!
+band_N,chatgpt-strings,UI Dasar,Normal,Normal,Normal
+band_B,chatgpt-strings,UI Dasar,Large,Besar,Large
+band_R,chatgpt-strings,UI Dasar,Giant,Raksasa,Giant
+kg,chatgpt-strings,UI Dasar,3 kg,{n} kg,{n} kg
+wx_now,chatgpt-strings,UI Dasar,Rain: Wet ×2 — 30 sec,{cuaca}: {mutasi} ×{mult} — {sisa},{cuaca}: {mutasi} ×{mult} — {sisa}
+wx_soon,chatgpt-strings,UI Dasar,Rain in 30 sec,{cuaca} dalam {sisa},{cuaca} in {sisa}
+shop_title,chatgpt-strings,UI Dasar,Seed Shop,Toko Bibit,Seed Shop
+shop_restock,chatgpt-strings,UI Dasar,Restock in 30 sec,Stok baru dalam {waktu},Restock in {waktu}
+sell_total,chatgpt-strings,UI Dasar,Sold for 3 coins,Dijual: {n} koin,Sold for {n} coins
+sell_mutated,chatgpt-strings,UI Dasar,Mutated: 3,{n} bermutasi,Mutated: {n}
+act_plant,chatgpt-strings,UI Dasar,Plant,Tanam,Plant
+act_close,chatgpt-strings,UI Dasar,Close,Tutup,Close
+mut_bintang,chatgpt-strings,UI Dasar,Star,Bintang,Star
+wx_hujan,chatgpt-strings,UI Dasar,Rain,Hujan,Rain
+wx_badai,chatgpt-strings,UI Dasar,Storm,Badai,Storm
+wx_salju,chatgpt-strings,UI Dasar,Snow,Salju,Snow
+wx_meteor,chatgpt-strings,UI Dasar,Meteor Shower,Meteor,Meteor Shower
+sell_title,chatgpt-strings,UI Dasar,Sell Stall,Lapak Jual,Sell Stall
+restock_timer,chatgpt-strings,Toko Alat,New tool stock in 30 sec,Stok alat baru dalam {time},New tool stock in {time}
+restock_now,chatgpt-strings,Toko Alat,New stock is here!,Stok baru tersedia!,New stock is here!
+skip_restock,chatgpt-strings,Toko Alat,Restock now — 15 💎,Isi ulang stok — 15 💎,Restock now — 15 💎
+buy_confirm,chatgpt-strings,Toko Alat,Buy Sprinkler for 230 coins?,Beli {item} seharga {cost}?,Buy {item} for {cost}?
+sell_confirm,chatgpt-strings,Toko Alat,Sell all for 120 coins?,Jual semua seharga {total} koin?,Sell all for {total} coins?
+antilock_free,chatgpt-strings,Toko Alat,You got 1 free Carrot!,Kamu dapat 1 {seed} gratis!,You got 1 free {seed}!
+cap_warn,chatgpt-strings,Toko Alat,Inventory almost full (3/500),Inventori hampir penuh ({n}/500),Inventory almost full ({n}/500)
+upgrade_confirm,chatgpt-strings,Toko Alat,Add 3 plots for 300 coins?,Tambah {n} petak seharga {cost} koin?,Add {n} plots for {cost} coins?
+upgrade_done,chatgpt-strings,Toko Alat,Now you have 10 plots!,Sekarang kamu punya {cap} petak!,Now you have {cap} plots!
+mut_raksasa,chatgpt-strings,Mutasi dan Cuaca,Giant,Raksasa,Giant
+mut_double,chatgpt-strings,Mutasi dan Cuaca,Twin,Kembar,Twin
+mut_desc_basah,chatgpt-strings,Mutasi dan Cuaca,Rain-soaked crops sell for more!,Terkena hujan dan laku lebih mahal!,Rain-soaked crops sell for more!
+mut_desc_beku,chatgpt-strings,Mutasi dan Cuaca,Icy crops sell for more!,Berlapis es dan laku lebih mahal!,Icy crops sell for more!
+mut_desc_listrik,chatgpt-strings,Mutasi dan Cuaca,Sparkling crops sell for more!,Berkilat dan laku lebih mahal!,Sparkling crops sell for more!
+mut_desc_emas,chatgpt-strings,Mutasi dan Cuaca,Rare crops with a golden shine!,Langka dan berkilau keemasan!,Rare crops with a golden shine!
+mut_desc_pelangi,chatgpt-strings,Mutasi dan Cuaca,Super rare and full of color!,Super langka dan penuh warna!,Super rare and full of color!
+mut_desc_raksasa,chatgpt-strings,Mutasi dan Cuaca,"Jumbo size, extra weight!","Ukurannya jumbo, bobotnya ekstra!","Jumbo size, extra weight!"
+mut_announce,chatgpt-strings,Mutasi dan Cuaca,🌟 Ari got the Golden mutation on Carrot!,🌟 {player} mendapat mutasi {mut} pada {seed}!,🌟 {player} got the {mut} mutation on {seed}!
+wx_rain,chatgpt-strings,Mutasi dan Cuaca,☔ Rain! Crops can gain the Wet mutation.,☔ Hujan! Tanaman bisa mendapat mutasi Basah.,☔ Rain! Crops can gain the Wet mutation.
+wx_storm,chatgpt-strings,Mutasi dan Cuaca,⛈️ Storm! Crops can gain the Electric mutation.,⛈️ Badai! Tanaman bisa mendapat mutasi Listrik.,⛈️ Storm! Crops can gain the Electric mutation.
+wx_meteor_banner,chatgpt-strings,Mutasi dan Cuaca,☄️ Meteor shower! Crops can gain the Star mutation.,☄️ Hujan meteor! Tanaman bisa mendapat mutasi Bintang.,☄️ Meteor shower! Crops can gain the Star mutation.
+wx_clear,chatgpt-strings,Mutasi dan Cuaca,☀️ Clear skies! Time to garden.,☀️ Cerah! Waktunya berkebun.,☀️ Clear skies! Time to garden.
+wx_change,chatgpt-strings,Mutasi dan Cuaca,Weather changes in 30 sec…,Cuaca berubah dalam {time}…,Weather changes in {time}…
+comp_title,chatgpt-strings,Kompetisi,Weekly Competition,Kompetisi Mingguan,Weekly Competition
+comp_lock,chatgpt-strings,Kompetisi,Special plot locks in 30 sec,Petak spesial dikunci dalam {time},Special plot locks in {time}
+comp_locked,chatgpt-strings,Kompetisi,Special plot is locked!,Petak spesial terkunci!,Special plot is locked!
+comp_judging,chatgpt-strings,Kompetisi,Judging in progress…,Sedang dinilai…,Judging in progress…
+comp_result,chatgpt-strings,Kompetisi,This week's results!,Hasil minggu ini!,This week's results!
+comp_rank,chatgpt-strings,Kompetisi,Rank #3,Peringkat #{n},Rank #{n}
+comp_reward,chatgpt-strings,Kompetisi,Reward: 120 coins + 5 💎,Hadiah: {coins} koin + {diamonds} 💎,Reward: {coins} coins + {diamonds} 💎
+comp_participate,chatgpt-strings,Kompetisi,Participation reward: 5 💎,Hadiah partisipasi: 5 💎,Participation reward: 5 💎
+lb_local,chatgpt-strings,Kompetisi,Local (Server),Lokal (Server),Local (Server)
+lb_asia,chatgpt-strings,Kompetisi,Asia,Asia,Asia
+lb_global,chatgpt-strings,Kompetisi,Global,Global,Global
+bracket_perunggu,chatgpt-strings,Kompetisi,Bronze,Perunggu,Bronze
+bracket_perak,chatgpt-strings,Kompetisi,Silver,Perak,Silver
+bracket_emas,chatgpt-strings,Kompetisi,Gold,Emas,Gold
+bracket_berlian,chatgpt-strings,Kompetisi,Diamond,Berlian,Diamond
+bracket_master,chatgpt-strings,Kompetisi,Master,Master,Master
+comp_new_week,chatgpt-strings,Kompetisi,New week! Plant your favorite seed!,Minggu baru! Tanam bibit andalanmu!,New week! Plant your favorite seed!
+comp_score,chatgpt-strings,Kompetisi,"Score: 1,500",Skor: {score},Score: {score}
+trade_title,chatgpt-strings,Trade,Trade Items,Tukar Barang,Trade Items
+trade_accept,chatgpt-strings,Trade,Accept,Setuju,Accept
+trade_decline,chatgpt-strings,Trade,Decline,Tolak,Decline
+trade_both_accept,chatgpt-strings,Trade,Both players must select Accept.,Kalian berdua harus menekan Setuju.,Both players must select Accept.
+trade_confirm,chatgpt-strings,Trade,Trade Carrot for Corn?,Tukar {offer_item} dengan {receive_item}?,Trade {offer_item} for {receive_item}?
+trade_waiting,chatgpt-strings,Trade,Waiting for the other player…,Menunggu pemain lain…,Waiting for the other player…
+trade_success,chatgpt-strings,Trade,Trade complete!,Berhasil tukar barang!,Trade complete!
+trade_cancelled,chatgpt-strings,Trade,Trade canceled.,Pertukaran dibatalkan.,Trade canceled.
+trade_err_offline,chatgpt-strings,Trade,That player is offline.,Pemain itu sedang offline.,That player is offline.
+trade_err_inventory_full,chatgpt-strings,Trade,There's not enough bag space for this trade.,Tas tidak muat untuk barang yang ditukar.,There's not enough bag space for this trade.
+trade_err_cooldown,chatgpt-strings,Trade,Try again in 30 sec.,Coba lagi dalam {seconds} dtk.,Try again in {seconds} sec.
+trade_offer_updated,chatgpt-strings,Trade,The offer changed. Review it before accepting.,Tawaran berubah. Cek lagi sebelum setuju.,The offer changed. Review it before accepting.
+wx_announce_rain,chatgpt-strings,Cuaca,Rain is coming in 30 sec!,Hujan akan datang dalam {seconds} dtk!,Rain is coming in {seconds} sec!
+wx_announce_storm,chatgpt-strings,Cuaca,A storm is coming in 30 sec!,Badai akan datang dalam {seconds} dtk!,A storm is coming in {seconds} sec!
+wx_announce_meteor,chatgpt-strings,Cuaca,A meteor shower is coming in 30 sec!,Hujan meteor akan datang dalam {seconds} dtk!,A meteor shower is coming in {seconds} sec!
+wx_effect_rain,chatgpt-strings,Cuaca,Rain: crops grow 20% faster.,Hujan: tanaman tumbuh {growth_pct}% lebih cepat.,Rain: crops grow {growth_pct}% faster.
+wx_effect_storm,chatgpt-strings,Cuaca,"Storm: crops grow 20% slower, with ×2 mutation chance.","Badai: tanaman tumbuh {growth_pct}% lebih lambat, peluang mutasi ×{mutation_mult}.","Storm: crops grow {growth_pct}% slower, with ×{mutation_mult} mutation chance."
+wx_effect_meteor,chatgpt-strings,Cuaca,Meteor shower: bonus for 2 plot(s)!,Hujan meteor: bonus untuk {count} petak!,Meteor shower: bonus for {count} plot(s)!
+wx_transition,chatgpt-strings,Cuaca,The weather is changing…,Cuaca berubah…,The weather is changing…
+comp_judging_lock,chatgpt-strings,Kompetisi,The competition plot is locked for judging.,Petak kompetisi dikunci untuk penjurian.,The competition plot is locked for judging.
+comp_bracket_placement,chatgpt-strings,Kompetisi,Congrats! You placed #2 in the Silver bracket.,Selamat! Kamu peringkat #{rank} di bracket {bracket}.,Congrats! You placed #{rank} in the {bracket} bracket.
+comp_reward_bronze,chatgpt-strings,Kompetisi,Bronze reward: 120 coins + 5 💎,Hadiah Perunggu: {coins} koin + {diamonds} 💎,Bronze reward: {coins} coins + {diamonds} 💎
+comp_reward_silver,chatgpt-strings,Kompetisi,Silver reward: 120 coins + 5 💎,Hadiah Perak: {coins} koin + {diamonds} 💎,Silver reward: {coins} coins + {diamonds} 💎
+comp_reward_gold,chatgpt-strings,Kompetisi,Gold reward: 120 coins + 5 💎,Hadiah Emas: {coins} koin + {diamonds} 💎,Gold reward: {coins} coins + {diamonds} 💎
+comp_reward_diamond,chatgpt-strings,Kompetisi,Diamond reward: 120 coins + 5 💎,Hadiah Berlian: {coins} koin + {diamonds} 💎,Diamond reward: {coins} coins + {diamonds} 💎
+comp_reward_master,chatgpt-strings,Kompetisi,Master reward: 120 coins + 5 💎,Hadiah Master: {coins} koin + {diamonds} 💎,Master reward: {coins} coins + {diamonds} 💎
+comp_badge_awarded,chatgpt-strings,Kompetisi,You earned the Silver badge!,Kamu mendapat lencana {bracket}!,You earned the {bracket} badge!
+fx_combo_2,chatgpt-strings,Efek panen dan pencapaian,Combo ×2!,Kombo ×2!,Combo ×2!
+fx_combo_5,chatgpt-strings,Efek panen dan pencapaian,Combo ×5!,Kombo ×5!,Combo ×5!
+fx_combo_10,chatgpt-strings,Efek panen dan pencapaian,MEGA COMBO ×10!,MEGA KOMBO ×10!,MEGA COMBO ×10!
+fx_harvest,chatgpt-strings,Efek panen dan pencapaian,Harvest complete!,Panen berhasil!,Harvest complete!
+fx_harvest_coins,chatgpt-strings,Efek panen dan pencapaian,Harvest complete! +120 coins,Panen berhasil! +{coins} koin,Harvest complete! +{coins} coins
+fx_rare_mutation,chatgpt-strings,Efek panen dan pencapaian,⚡ RARE MUTATION! Ari found the Golden mutation!,⚡ MUTASI LANGKA! {player} mendapat mutasi {mutation}!,⚡ RARE MUTATION! {player} found the {mutation} mutation!
+fx_achievement,chatgpt-strings,Efek panen dan pencapaian,Achievement unlocked: First Harvest!,Pencapaian terbuka: {achievement}!,Achievement unlocked: {achievement}!
+pass_extra_plot_name,chatgpt-strings,Game Pass dan Developer Product,Extra Plots,Petak Ekstra,Extra Plots
+pass_extra_plot_desc,chatgpt-strings,Game Pass dan Developer Product,Add 2 plots to your garden.,Tambah 2 petak di kebunmu.,Add 2 plots to your garden.
+pass_growth_name,chatgpt-strings,Game Pass dan Developer Product,2× Growth,Tumbuh 2×,2× Growth
+pass_growth_desc,chatgpt-strings,Game Pass dan Developer Product,All crops in your garden grow twice as fast.,Semua tanaman di kebunmu tumbuh dua kali lebih cepat.,All crops in your garden grow twice as fast.
+pass_vip_sprinkler_name,chatgpt-strings,Game Pass dan Developer Product,VIP Sprinkler,Sprinkler VIP,VIP Sprinkler
+pass_vip_sprinkler_desc,chatgpt-strings,Game Pass dan Developer Product,Automatically water a 5 × 5 area.,Siram otomatis di area 5 × 5.,Automatically water a 5 × 5 area.
+product_diamond_100_name,chatgpt-strings,Game Pass dan Developer Product,100 Diamonds,100 Berlian,100 Diamonds
+product_diamond_100_desc,chatgpt-strings,Game Pass dan Developer Product,Add 100 diamonds to your balance.,Tambah 100 berlian ke saldomu.,Add 100 diamonds to your balance.
+product_diamond_500_name,chatgpt-strings,Game Pass dan Developer Product,500 Diamonds,500 Berlian,500 Diamonds
+product_diamond_500_desc,chatgpt-strings,Game Pass dan Developer Product,Add 500 diamonds to your balance.,Tambah 500 berlian ke saldomu.,Add 500 diamonds to your balance.
+product_diamond_1000_name,chatgpt-strings,Game Pass dan Developer Product,"1,000 Diamonds",1.000 Berlian,"1,000 Diamonds"
+product_diamond_1000_desc,chatgpt-strings,Game Pass dan Developer Product,"Add 1,000 diamonds to your balance.",Tambah 1.000 berlian ke saldomu.,"Add 1,000 diamonds to your balance."
+product_diamond_5000_name,chatgpt-strings,Game Pass dan Developer Product,"5,000 Diamonds",5.000 Berlian,"5,000 Diamonds"
+product_diamond_5000_desc,chatgpt-strings,Game Pass dan Developer Product,"Add 5,000 diamonds to your balance.",Tambah 5.000 berlian ke saldomu.,"Add 5,000 diamonds to your balance."
+product_potion_pack_name,chatgpt-strings,Game Pass dan Developer Product,Potion Pack,Paket Ramuan,Potion Pack
+product_potion_pack_desc,chatgpt-strings,Game Pass dan Developer Product,Contains 3 random potions. See the possible potions and their chances before buying.,Berisi 3 ramuan acak. Lihat daftar ramuan dan peluangnya sebelum beli.,Contains 3 random potions. See the possible potions and their chances before buying.
+product_potion_pack_odds,chatgpt-strings,Game Pass dan Developer Product,Chance per potion,Peluang per ramuan,Chance per potion
+product_buy_confirm,chatgpt-strings,Game Pass dan Developer Product,Buy Sprinkler for 49 Robux?,Beli {item} seharga {price} Robux?,Buy {item} for {price} Robux?
+gift_send_confirm,chatgpt-strings,Hadiah antarpemain,Send a gift to Ari?,Kirim hadiah ke {player}?,Send a gift to {player}?
+gift_received,chatgpt-strings,Hadiah antarpemain,You received a gift from Ari!,Kamu menerima hadiah dari {player}!,You received a gift from {player}!
+gift_inventory_added,chatgpt-strings,Hadiah antarpemain,Sprinkler was added to your inventory.,{item} masuk ke inventori.,{item} was added to your inventory.
+gift_err_player_not_found,chatgpt-strings,Hadiah antarpemain,Player not found.,Pemain tidak ditemukan.,Player not found.
+gift_err_item_missing,chatgpt-strings,Hadiah antarpemain,You don't have this item.,Kamu tidak punya barang ini.,You don't have this item.
+gift_sent,chatgpt-strings,Hadiah antarpemain,Gift sent to Ari!,Hadiah terkirim ke {player}!,Gift sent to {player}!
+gift_pending,chatgpt-strings,Hadiah antarpemain,The gift is waiting to be received.,Hadiah menunggu untuk diterima.,The gift is waiting to be received.
+gift_buy_confirm,chatgpt-strings,Hadiah antarpemain,Spend 49 Robux to buy Sprinkler for Ari?,Beli {item} seharga {price} Robux untuk {player}?,Spend {price} Robux to buy {item} for {player}?
+forest_zone_edge,chatgpt-strings,Hutan,Forest Edge,Pinggir Hutan,Forest Edge
+forest_zone_deep,chatgpt-strings,Hutan,Deep Forest,Hutan Dalam,Deep Forest
+forest_zone_boss,chatgpt-strings,Hutan,Boss Cave,Gua Bos,Boss Cave
+forest_mutant_wolf_name,chatgpt-strings,Hutan,Mutant Wolf,Serigala Mutan,Mutant Wolf
+forest_mutant_wolf_desc,chatgpt-strings,Hutan,A wolf with glowing eyes that roams the forest trails.,Serigala bermata cerah yang berkeliaran di jalur hutan.,A wolf with glowing eyes that roams the forest trails.
+forest_mutant_spider_name,chatgpt-strings,Hutan,Mutant Spider,Laba-laba Mutan,Mutant Spider
+forest_mutant_spider_desc,chatgpt-strings,Hutan,A big spider that hides among the tree roots.,Laba-laba besar yang bersembunyi di antara akar.,A big spider that hides among the tree roots.
+forest_mutant_snake_name,chatgpt-strings,Hutan,Mutant Snake,Ular Mutan,Mutant Snake
+forest_mutant_snake_desc,chatgpt-strings,Hutan,A snake with colorful scales that hides in the bushes.,Ular bersisik warna-warni yang bersembunyi di semak.,A snake with colorful scales that hides in the bushes.
+forest_bear_boss_name,chatgpt-strings,Hutan,Giant Bear,Beruang Raksasa,Giant Bear
+forest_bear_boss_intro,chatgpt-strings,Hutan,Grrr! Who's in my cave?,Grrr! Siapa yang masuk ke guaku?,Grrr! Who's in my cave?
+forest_loot_received,chatgpt-strings,Hutan,You found Sprinkler!,Kamu mendapat {item}!,You found {item}!
+forest_pvp_enter,chatgpt-strings,Hutan,You've entered a PvP zone!,Kamu masuk zona PvP!,You've entered a PvP zone!
+forest_safe_zone,chatgpt-strings,Hutan,Safe Zone,Zona Aman,Safe Zone
+forest_defeat,chatgpt-strings,Hutan,You were defeated! −120 coins,Kamu kalah! −{coins} koin,You were defeated! −{coins} coins
+forest_respawn,chatgpt-strings,Hutan,Respawning in 30 sec…,Muncul lagi dalam {seconds} dtk…,Respawning in {seconds} sec…
+event_weekly,chatgpt-strings,Event musiman,This Week's Event: Harvest Week,Event Minggu Ini: {event},This Week's Event: {event}
+event_ramadan,chatgpt-strings,Event musiman,"Welcome, Ramadan! Mutation chances are ×2!",Marhaban ya Ramadan! Peluang mutasi ×{multiplier}!,"Welcome, Ramadan! Mutation chances are ×{multiplier}!"
+event_halloween,chatgpt-strings,Event musiman,Spooky Harvest! Ghost Pumpkin Seeds are here!,Panen Seram! Bibit Labu Hantu tersedia!,Spooky Harvest! Ghost Pumpkin Seeds are here!
+event_christmas,chatgpt-strings,Event musiman,Winter Harvest! Snow Seeds are available during the event.,Panen Musim Dingin! Bibit Salju tersedia selama event.,Winter Harvest! Snow Seeds are available during the event.
+event_shop_discount,chatgpt-strings,Event musiman,20% off at the shop this week!,Diskon {discount_pct}% di toko minggu ini!,{discount_pct}% off at the shop this week!
+event_ends,chatgpt-strings,Event musiman,Event ends in 30 sec.,Event berakhir dalam {time}.,Event ends in {time}.
+tool_shop_title,chatgpt-strings,Toko Alat dan Hadiah Harian,Tool Shop,Toko Alat,Tool Shop
+tool_buy,chatgpt-strings,Toko Alat dan Hadiah Harian,Buy,Beli,Buy
+tool_use,chatgpt-strings,Toko Alat dan Hadiah Harian,Use,Pakai,Use
+tool_sprinkler,chatgpt-strings,Toko Alat dan Hadiah Harian,Sprinkler,Sprinkler,Sprinkler
+tool_sprinkler_desc,chatgpt-strings,Toko Alat dan Hadiah Harian,Helps crops grow faster.,Bikin tanaman tumbuh lebih cepat.,Helps crops grow faster.
+tool_fertilizer,chatgpt-strings,Toko Alat dan Hadiah Harian,Fertilizer,Pupuk,Fertilizer
+tool_fertilizer_desc,chatgpt-strings,Toko Alat dan Hadiah Harian,Boosts the chance of crop mutations.,Tingkatkan peluang tanaman bermutasi.,Boosts the chance of crop mutations.
+tool_potion,chatgpt-strings,Toko Alat dan Hadiah Harian,Potion,Ramuan,Potion
+tool_potion_desc,chatgpt-strings,Toko Alat dan Hadiah Harian,Gives crops a temporary effect.,Beri tanaman efek sementara.,Gives crops a temporary effect.
+tool_watering_can,chatgpt-strings,Toko Alat dan Hadiah Harian,Watering Can,Kaleng Siram,Watering Can
+tool_watering_can_desc,chatgpt-strings,Toko Alat dan Hadiah Harian,Water your crops.,Siram tanamanmu.,Water your crops.
+odds_fertilizer,chatgpt-strings,Toko Alat dan Hadiah Harian,Mutation chances with fertilizer,Peluang mutasi dengan pupuk,Mutation chances with fertilizer
+odds_random_seed,chatgpt-strings,Toko Alat dan Hadiah Harian,Chance for each seed,Peluang tiap bibit,Chance for each seed
+odds_percent,chatgpt-strings,Toko Alat dan Hadiah Harian,Sprinkler · 5%,{item} · {chance}%,{item} · {chance}%
+daily_title,chatgpt-strings,Toko Alat dan Hadiah Harian,Daily Rewards,Hadiah Harian,Daily Rewards
+daily_day_1,chatgpt-strings,Toko Alat dan Hadiah Harian,Day 1,Hari 1,Day 1
+daily_day_2,chatgpt-strings,Toko Alat dan Hadiah Harian,Day 2,Hari 2,Day 2
+daily_day_3,chatgpt-strings,Toko Alat dan Hadiah Harian,Day 3,Hari 3,Day 3
+daily_day_4,chatgpt-strings,Toko Alat dan Hadiah Harian,Day 4,Hari 4,Day 4
+daily_day_5,chatgpt-strings,Toko Alat dan Hadiah Harian,Day 5,Hari 5,Day 5
+daily_day_6,chatgpt-strings,Toko Alat dan Hadiah Harian,Day 6,Hari 6,Day 6
+daily_day_7,chatgpt-strings,Toko Alat dan Hadiah Harian,Day 7,Hari 7,Day 7
+daily_claim,chatgpt-strings,Toko Alat dan Hadiah Harian,Claim,Klaim,Claim
+daily_claimed,chatgpt-strings,Toko Alat dan Hadiah Harian,Claimed,Sudah diklaim,Claimed
+daily_reward_diamonds,chatgpt-strings,Toko Alat dan Hadiah Harian,+2 Diamonds,+{count} Berlian,+{count} Diamonds
+notice_tool_active,chatgpt-strings,Toko Alat dan Hadiah Harian,This tool is still active.,Alat ini masih aktif.,This tool is still active.
+notice_out_of_stock,chatgpt-strings,Toko Alat dan Hadiah Harian,Out of stock!,Stok habis!,Out of stock!
+notice_daily_limit,chatgpt-strings,Toko Alat dan Hadiah Harian,Daily limit reached.,Batas harian tercapai.,Daily limit reached.
+desc_Wortel,chatgpt-strings,Deskripsi Bibit,Plant this seed to harvest a crunchy orange carrot.,Tanam bibit ini untuk memanen wortel oranye yang renyah.,Plant this seed to harvest a crunchy orange carrot.
+desc_Tomat,chatgpt-strings,Deskripsi Bibit,Grow this seed into a plant with juicy red tomatoes.,Bibit ini tumbuh jadi tanaman dengan tomat merah yang berair.,Grow this seed into a plant with juicy red tomatoes.
+desc_Jagung,chatgpt-strings,Deskripsi Bibit,Plant this seed to harvest an ear of golden corn.,Tanam bibit ini untuk memanen tongkol berbiji kuning keemasan.,Plant this seed to harvest an ear of golden corn.
+desc_Stroberi,chatgpt-strings,Deskripsi Bibit,This tiny seed grows red strawberries with seeds on the outside.,Bibit mungil ini menghasilkan stroberi merah dengan biji di permukaannya.,This tiny seed grows red strawberries with seeds on the outside.
+desc_Labu,chatgpt-strings,Deskripsi Bibit,Plant this seed to harvest a round pumpkin with a ridged rind.,Tanam bibit ini untuk memanen labu bulat dengan kulit berlekuk.,Plant this seed to harvest a round pumpkin with a ridged rind.
+desc_Semangka,chatgpt-strings,Deskripsi Bibit,This seed grows a refreshing watermelon with green skin and red flesh.,Bibit ini tumbuh jadi semangka berkulit hijau dengan daging merah segar.,This seed grows a refreshing watermelon with green skin and red flesh.
+desc_Cabai,chatgpt-strings,Deskripsi Bibit,"This seed grows slender, spicy red peppers.",Bibit ini menghasilkan cabai merah yang ramping dan pedas.,"This seed grows slender, spicy red peppers."
+rarity_Biasa,chatgpt-strings,Deskripsi Bibit,Common,Biasa,Common
+rarity_Langka,chatgpt-strings,Deskripsi Bibit,Rare,Langka,Rare
+rarity_Epik,chatgpt-strings,Deskripsi Bibit,Epic,Epik,Epic
+rarity_Legenda,chatgpt-strings,Deskripsi Bibit,Legendary,Legenda,Legendary
+shop_seed_info,chatgpt-strings,Deskripsi Bibit,30 sec · Sells for 22 coins,{time} · Jual {sell} koin,{time} · Sells for {sell} coins
+on_welcome,chatgpt-strings,Onboarding,Welcome! Farmer Tani here. Let's start with one seed and grow a lively garden!,"Selamat datang! Pak Tani di sini. Kita mulai dari bibit, nanti kebunmu ramai sendiri!",Welcome! Farmer Tani here. Let's start with one seed and grow a lively garden!
+on_plot,chatgpt-strings,Onboarding,This is your garden! See that empty patch? That's where we'll start.,Ini kebunmu! Lihat tanah kosong itu? Di situlah kita mulai.,This is your garden! See that empty patch? That's where we'll start.
+on_buy_first,chatgpt-strings,Onboarding,Let's go to the Seed Shop. Pick your first seed. I'll be right here.,"Yuk, ke Toko Bibit. Pilih bibit pertamamu, Pak Tani tunggu di sini.",Let's go to the Seed Shop. Pick your first seed. I'll be right here.
+on_plant,chatgpt-strings,Onboarding,"Pick a seed from your bag, then plant it in an empty spot in your garden.","Pilih bibit dari Tas, lalu tanam di tempat kosong di kebunmu.","Pick a seed from your bag, then plant it in an empty spot in your garden."
+on_water,chatgpt-strings,Onboarding,Your plant looks thirsty! Pick the Watering Can and use it on your crop.,"Haus juga tanamanmu! Pilih Kaleng Siram, lalu pakai di tanamanmu.",Your plant looks thirsty! Pick the Watering Can and use it on your crop.
+on_grow,chatgpt-strings,Onboarding,"See the countdown? When it ends, your crop is ready to harvest!","Lihat hitung mundurnya. Kalau sudah habis, tanamanmu siap dipanen!","See the countdown? When it ends, your crop is ready to harvest!"
+on_harvest,chatgpt-strings,Onboarding,"It's ripe! Select your crop, then choose Harvest.","Sudah matang! Pilih tanamanmu, lalu tekan Panen.","It's ripe! Select your crop, then choose Harvest."
+on_sell,chatgpt-strings,Onboarding,Take your crops to the Sell Stall. Choose Sell All to trade your Harvest Bag contents for coins.,Bawa hasil panen ke Lapak Jual. Tekan Jual Semua kalau kamu mau menukar isi Tas Panen dengan koin.,Take your crops to the Sell Stall. Choose Sell All to trade your Harvest Bag contents for coins.
+on_buy_again,chatgpt-strings,Onboarding,"Plant, harvest, sell. Now use your coins to buy more seeds!","Tanam, panen, jual. Nah, sekarang pakai koinmu buat beli bibit lagi!","Plant, harvest, sell. Now use your coins to buy more seeds!"
+on_daily,chatgpt-strings,Onboarding,Open Quests and select Daily. There's a new challenge for your garden!,"Buka Misi, lalu pilih Harian. Ada tantangan baru buat kebunmu!",Open Quests and select Daily. There's a new challenge for your garden!
+on_code,chatgpt-strings,Onboarding,Here's a code from Farmer Tani: SEEDHUNT1. Enter it in the Codes menu!,"Nih, kode dari Pak Tani: SEEDHUNT1. Masukkan di menu Kode!",Here's a code from Farmer Tani: SEEDHUNT1. Enter it in the Codes menu!
+ach_plant_first_name,chatgpt-strings,Achievement: Farming,First Seed,Si Kecil Tertanam,First Seed
+ach_plant_first_desc,chatgpt-strings,Achievement: Farming,Plant your first seed.,Tanam bibit pertamamu.,Plant your first seed.
+ach_plant_10_name,chatgpt-strings,Achievement: Farming,Ten Sprouts,Sepuluh Tunas,Ten Sprouts
+ach_plant_10_desc,chatgpt-strings,Achievement: Farming,Plant 10 seeds.,Tanam 10 bibit.,Plant 10 seeds.
+ach_plant_100_name,chatgpt-strings,Achievement: Farming,Green Thumb,Tangan Hijau,Green Thumb
+ach_plant_100_desc,chatgpt-strings,Achievement: Farming,Plant 100 seeds.,Tanam 100 bibit.,Plant 100 seeds.
+ach_plant_1000_name,chatgpt-strings,Achievement: Farming,A Thousand Sprouts,Kebun Seribu Tunas,A Thousand Sprouts
+ach_plant_1000_desc,chatgpt-strings,Achievement: Farming,"Plant 1,000 seeds.",Tanam 1.000 bibit.,"Plant 1,000 seeds."
+ach_harvest_first_name,chatgpt-strings,Achievement: Farming,First Harvest,Panen Perdana,First Harvest
+ach_harvest_first_desc,chatgpt-strings,Achievement: Farming,Harvest your first crop.,Panen tanaman pertamamu.,Harvest your first crop.
+ach_harvest_100_name,chatgpt-strings,Achievement: Farming,Full Basket,Keranjang Penuh,Full Basket
+ach_harvest_100_desc,chatgpt-strings,Achievement: Farming,Harvest 100 crops.,Panen 100 tanaman.,Harvest 100 crops.
+ach_harvest_1000_name,chatgpt-strings,Achievement: Farming,Harvest Marathon,Panen Sampai Lupa,Harvest Marathon
+ach_harvest_1000_desc,chatgpt-strings,Achievement: Farming,"Harvest 1,000 crops.",Panen 1.000 tanaman.,"Harvest 1,000 crops."
+ach_mutation_first_name,chatgpt-strings,Achievement: Farming,Garden Surprise,Kejutan di Kebun,Garden Surprise
+ach_mutation_first_desc,chatgpt-strings,Achievement: Farming,Get your first mutation.,Dapatkan mutasi pertamamu.,Get your first mutation.
+ach_mutation_5_name,chatgpt-strings,Achievement: Farming,Five Surprises,Lima Rasa Kejutan,Five Surprises
+ach_mutation_5_desc,chatgpt-strings,Achievement: Farming,Collect 5 different mutations.,Kumpulkan 5 jenis mutasi berbeda.,Collect 5 different mutations.
+ach_mutation_10_name,chatgpt-strings,Achievement: Farming,Mutation Expert,Ahli Mutasi,Mutation Expert
+ach_mutation_10_desc,chatgpt-strings,Achievement: Farming,Collect 10 different mutations.,Kumpulkan 10 jenis mutasi berbeda.,Collect 10 different mutations.
+ach_coins_1000_name,chatgpt-strings,Achievement: Economy,First Piggy Bank,Celengan Pertama,First Piggy Bank
+ach_coins_1000_desc,chatgpt-strings,Achievement: Economy,"Earn 1,000 coins in total by playing.",Raih total 1.000 koin dari bermain.,"Earn 1,000 coins in total by playing."
+ach_coins_100000_name,chatgpt-strings,Achievement: Economy,Heavy Piggy Bank,Celengan Berat,Heavy Piggy Bank
+ach_coins_100000_desc,chatgpt-strings,Achievement: Economy,"Earn 100,000 coins in total by playing.",Raih total 100.000 koin dari bermain.,"Earn 100,000 coins in total by playing."
+ach_coins_1000000_name,chatgpt-strings,Achievement: Economy,Garden Millionaire,Jutawan Kebun,Garden Millionaire
+ach_coins_1000000_desc,chatgpt-strings,Achievement: Economy,Earn 1 million coins in total by playing.,Raih total 1 juta koin dari bermain.,Earn 1 million coins in total by playing.
+ach_coins_10000000_name,chatgpt-strings,Achievement: Economy,Coin Warehouse,Gudang Koin,Coin Warehouse
+ach_coins_10000000_desc,chatgpt-strings,Achievement: Economy,Earn 10 million coins in total by playing.,Raih total 10 juta koin dari bermain.,Earn 10 million coins in total by playing.
+ach_coins_100000000_name,chatgpt-strings,Achievement: Economy,Mountain of Coins,Koin Segudang,Mountain of Coins
+ach_coins_100000000_desc,chatgpt-strings,Achievement: Economy,Earn 100 million coins in total by playing.,Raih total 100 juta koin dari bermain.,Earn 100 million coins in total by playing.
+ach_trade_first_name,chatgpt-strings,Achievement: Social,Let's Trade!,Tukar Yuk!,Let's Trade!
+ach_trade_first_desc,chatgpt-strings,Achievement: Social,Complete your first trade.,Selesaikan pertukaran pertamamu.,Complete your first trade.
+ach_trade_10_name,chatgpt-strings,Achievement: Social,Trading Buddy,Teman Tukar,Trading Buddy
+ach_trade_10_desc,chatgpt-strings,Achievement: Social,Complete 10 trades.,Selesaikan 10 pertukaran.,Complete 10 trades.
+ach_stall_open_name,chatgpt-strings,Achievement: Social,Open for Business,Lapak Buka!,Open for Business
+ach_stall_open_desc,chatgpt-strings,Achievement: Social,Open a sell stall for the first time.,Buka lapak jual untuk pertama kali.,Open a sell stall for the first time.
+ach_sell_100_name,chatgpt-strings,Achievement: Social,Selling Fast,Laris Manis,Selling Fast
+ach_sell_100_desc,chatgpt-strings,Achievement: Social,Sell 100 items in total.,Jual total 100 barang.,Sell 100 items in total.
+ach_rank_top_10_name,chatgpt-strings,Achievement: Social,Top Ten,Sepuluh Teratas,Top Ten
+ach_rank_top_10_desc,chatgpt-strings,Achievement: Social,Place in the leaderboard's top 10.,Masuk 10 besar papan peringkat.,Place in the leaderboard's top 10.
+ach_forest_enter_name,chatgpt-strings,Achievement: Exploration,Into the Woods,Langkah ke Rimba,Into the Woods
+ach_forest_enter_desc,chatgpt-strings,Achievement: Exploration,Enter the forest for the first time.,Masuk hutan untuk pertama kali.,Enter the forest for the first time.
+ach_mutants_10_name,chatgpt-strings,Achievement: Exploration,Forest Guardian,Penjaga Rimba,Forest Guardian
+ach_mutants_10_desc,chatgpt-strings,Achievement: Exploration,Defeat 10 mutants in the forest.,Kalahkan 10 mutan di hutan.,Defeat 10 mutants in the forest.
+ach_bear_boss_name,chatgpt-strings,Achievement: Exploration,Bear Down,Beruang Takluk,Bear Down
+ach_bear_boss_desc,chatgpt-strings,Achievement: Exploration,Defeat the bear boss in the forest.,Kalahkan bos beruang di hutan.,Defeat the bear boss in the forest.
+ach_rare_loot_5_name,chatgpt-strings,Achievement: Exploration,Forest Treasure,Harta Rimba,Forest Treasure
+ach_rare_loot_5_desc,chatgpt-strings,Achievement: Exploration,Collect 5 rare loot items in the forest.,Kumpulkan 5 barang jarahan langka di hutan.,Collect 5 rare loot items in the forest.
+ach_clear_areas_name,chatgpt-strings,Achievement: Exploration,Forest Explorer,Rimba Tuntas,Forest Explorer
+ach_clear_areas_desc,chatgpt-strings,Achievement: Exploration,Clear every area in the forest.,Selesaikan semua area di hutan.,Clear every area in the forest.
+ach_seeds_10_name,chatgpt-strings,Achievement: Collection,Seed Pocket,Kantong Bibit,Seed Pocket
+ach_seeds_10_desc,chatgpt-strings,Achievement: Collection,Record 10 unique seeds in your collection.,Catat 10 jenis bibit unik di koleksimu.,Record 10 unique seeds in your collection.
+ach_seeds_20_name,chatgpt-strings,Achievement: Collection,Seed Bag,Tas Bibit,Seed Bag
+ach_seeds_20_desc,chatgpt-strings,Achievement: Collection,Record 20 unique seeds in your collection.,Catat 20 jenis bibit unik di koleksimu.,Record 20 unique seeds in your collection.
+ach_seeds_30_name,chatgpt-strings,Achievement: Collection,Seed Warehouse,Gudang Bibit,Seed Warehouse
+ach_seeds_30_desc,chatgpt-strings,Achievement: Collection,Record 30 unique seeds in your collection.,Catat 30 jenis bibit unik di koleksimu.,Record 30 unique seeds in your collection.
+ach_seeds_common_all_name,chatgpt-strings,Achievement: Collection,Common Seed Fan,Pencinta Bibit Biasa,Common Seed Fan
+ach_seeds_common_all_desc,chatgpt-strings,Achievement: Collection,Collect every Common seed.,Lengkapi koleksi semua bibit kategori Biasa.,Collect every Common seed.
+ach_seeds_all_name,chatgpt-strings,Achievement: Collection,True Collector,Kolektor Sejati,True Collector
+ach_seeds_all_desc,chatgpt-strings,Achievement: Collection,Complete 100% of the seed collection.,Lengkapi koleksi bibit hingga 100%.,Complete 100% of the seed collection.
+tool_watering_can_short,chatgpt-strings,Deskripsi Alat,Water your crops one at a time.,Siram tanamanmu satu per satu.,Water your crops one at a time.
+tool_watering_can_tooltip,chatgpt-strings,Deskripsi Alat,Select the Watering Can and aim it at your crop. Use the tool to water the crop you've selected.,"Pilih Kaleng Siram, lalu arahkan ke tanamanmu. Pakai alatnya untuk menyiram tanaman yang kamu pilih.",Select the Watering Can and aim it at your crop. Use the tool to water the crop you've selected.
+tool_sprinkler_short,chatgpt-strings,Deskripsi Alat,Water crops automatically in a 3 × 3 area.,Siram tanaman otomatis di area 3 × 3.,Water crops automatically in a 3 × 3 area.
+tool_sprinkler_tooltip,chatgpt-strings,Deskripsi Alat,Place the sprinkler in your garden. It automatically waters crops in the surrounding 3 × 3 area.,Taruh sprinkler di kebunmu. Tanaman di area 3 × 3 di sekitarnya disiram otomatis.,Place the sprinkler in your garden. It automatically waters crops in the surrounding 3 × 3 area.
+tool_basic_fertilizer_short,chatgpt-strings,Deskripsi Alat,Help a crop grow 20% faster.,Bikin tanaman tumbuh 20% lebih cepat.,Help a crop grow 20% faster.
+tool_basic_fertilizer_tooltip,chatgpt-strings,Deskripsi Alat,Use fertilizer on a crop you select. Its growth rate increases by 20%.,Pakai pupuk pada tanaman yang kamu pilih. Laju tumbuhnya naik 20%.,Use fertilizer on a crop you select. Its growth rate increases by 20%.
+tool_super_fertilizer_short,chatgpt-strings,Deskripsi Alat,Help a crop grow 50% faster.,Bikin tanaman tumbuh 50% lebih cepat.,Help a crop grow 50% faster.
+tool_super_fertilizer_tooltip,chatgpt-strings,Deskripsi Alat,Use Super Fertilizer on a crop you select. Its growth rate increases by 50%.,Pakai pupuk super pada tanaman yang kamu pilih. Laju tumbuhnya naik 50%.,Use Super Fertilizer on a crop you select. Its growth rate increases by 50%.
+tool_luck_potion_short,chatgpt-strings,Deskripsi Alat,Double mutation chances for 5 minutes.,Gandakan peluang mutasi selama 5 menit.,Double mutation chances for 5 minutes.
+tool_luck_potion_tooltip,chatgpt-strings,Deskripsi Alat,Use this potion to double mutation chances for 5 minutes. Crops can still grow without a mutation.,Pakai ramuan ini untuk menaikkan peluang mutasi menjadi 2× selama 5 menit. Tanaman masih bisa tumbuh tanpa mutasi.,Use this potion to double mutation chances for 5 minutes. Crops can still grow without a mutation.
+tool_growth_potion_short,chatgpt-strings,Deskripsi Alat,Double growth speed for all your crops for 5 minutes.,Bikin semua tanamanmu tumbuh 2× lebih cepat selama 5 menit.,Double growth speed for all your crops for 5 minutes.
+tool_growth_potion_tooltip,chatgpt-strings,Deskripsi Alat,Use this potion to double the growth rate of all your crops. The effect lasts 5 minutes.,Pakai ramuan ini untuk mempercepat laju tumbuh semua tanamanmu jadi 2×. Efeknya bertahan 5 menit.,Use this potion to double the growth rate of all your crops. The effect lasts 5 minutes.
+tool_shears_short,chatgpt-strings,Deskripsi Alat,Remove a crop you no longer want.,Cabut tanaman yang ingin kamu singkirkan.,Remove a crop you no longer want.
+tool_shears_tooltip,chatgpt-strings,Deskripsi Alat,Select the crop you want to remove. Double-check your selection before using the shears.,Pilih tanaman yang mau kamu cabut. Pastikan sudah memilih tanaman yang tepat sebelum memakai gunting.,Select the crop you want to remove. Double-check your selection before using the shears.
+tool_hoe_short,chatgpt-strings,Deskripsi Alat,Upgrade a plot in your garden.,Tingkatkan petak tanah di kebunmu.,Upgrade a plot in your garden.
+tool_hoe_tooltip,chatgpt-strings,Deskripsi Alat,Choose the plot you want to upgrade. Use the hoe to start upgrading it.,Pilih petak tanah yang mau ditingkatkan. Pakai cangkul untuk memulai peningkatan petak itu.,Choose the plot you want to upgrade. Use the hoe to start upgrading it.
+tool_sword_short,chatgpt-strings,Deskripsi Alat,Attack one enemy in the forest.,Serang satu musuh di hutan.,Attack one enemy in the forest.
+tool_sword_tooltip,chatgpt-strings,Deskripsi Alat,Use the sword while exploring the forest. It hits one enemy within reach.,Gunakan pedang saat menjelajah hutan. Serang satu musuh dalam jangkauan.,Use the sword while exploring the forest. It hits one enemy within reach.
+tool_hammer_short,chatgpt-strings,Deskripsi Alat,Hit several enemies at once in the forest.,Pukul beberapa musuh sekaligus di hutan.,Hit several enemies at once in the forest.
+tool_hammer_tooltip,chatgpt-strings,Deskripsi Alat,Use the hammer when enemies gather together. One swing can hit multiple enemies in its attack area.,Gunakan palu saat musuh berkumpul. Satu pukulan bisa mengenai beberapa musuh di area serangannya.,Use the hammer when enemies gather together. One swing can hit multiple enemies in its attack area.
+tool_magic_staff_short,chatgpt-strings,Deskripsi Alat,Hit and slow enemies in the forest.,Serang dan perlambat musuh di hutan.,Hit and slow enemies in the forest.
+tool_magic_staff_tooltip,chatgpt-strings,Deskripsi Alat,Use the staff to hit enemies with a magic attack. Enemies it hits also move more slowly.,Gunakan tongkat untuk mengenai musuh dengan serangan sihir. Musuh yang terkena juga bergerak lebih lambat.,Use the staff to hit enemies with a magic attack. Enemies it hits also move more slowly.

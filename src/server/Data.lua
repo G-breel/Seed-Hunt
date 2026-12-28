@@ -1,4 +1,5 @@
 --!strict
+-- DIFF (AG-R1 Fix #4): Perbarui profile.Data.lastSeen = os.time() di callback profile.OnSave (mode live dan mock) agar sesi panjang / crash tetap punya lastSeen terbaru.
 -- ServerScriptService.SeedHunt.Data: simpan data pemain via ProfileStore (session locking otomatis).
 local RunService = game:GetService("RunService")
 
@@ -20,6 +21,7 @@ local function template()
 		nextPlant = 1,
 		capLevel = 0,
 		bought = { w = -1 },
+		shopRoll = 0,
 		harvests = 0,
 		firstMut = false,
 		lastSeen = 0,
@@ -29,6 +31,21 @@ local function template()
 		purchases = {},
 		loginStreak = 0,
 		lastLogin = "",
+		onboarding = 0,
+		tutorialDone = false,
+		toolUses = {},
+		activeTools = {},
+		redeemedCodes = {},
+		achievementsClaimed = {},
+		stats = { planted = 0, harvests = 0, soldCoins = 0, trades = 0, gifts = 0 },
+		totalCoinsEarned = 0,
+		passes = {},
+		badges = {},
+		pendingGifts = {},
+		blockedUsers = {},
+		specialPlot = nil,
+		competitionWeek = -1, -- minggu terakhir yang hadiahnya sudah masuk
+		safetyNet = { lastGrantedAt = 0, totalGranted = 0 },
 	}
 end
 
@@ -56,6 +73,22 @@ local function migrate(d: any)
 		d.plots, d.unlocked = nil, nil
 	end
 	d.version = VERSION
+	if d.tutorialDone == nil then
+		d.tutorialDone = (d.tutorial or 0) >= 4
+	end
+	d.onboarding = if typeof(d.onboarding) == "number" then d.onboarding else (if d.tutorialDone then 6 else 0)
+	d.toolUses = d.toolUses or {}
+	d.activeTools = d.activeTools or {}
+	d.shopRoll = d.shopRoll or 0
+	d.redeemedCodes = d.redeemedCodes or {}
+	d.achievementsClaimed = d.achievementsClaimed or {}
+	d.stats = d.stats or { planted = 0, harvests = 0, soldCoins = 0, trades = 0, gifts = 0 }
+	d.totalCoinsEarned = d.totalCoinsEarned or 0
+	d.passes = d.passes or {}
+	d.badges = d.badges or {}
+	d.pendingGifts = d.pendingGifts or {}
+	d.blockedUsers = d.blockedUsers or {}
+	d.safetyNet = d.safetyNet or { lastGrantedAt = 0, totalGranted = 0 }
 end
 
 do
@@ -83,9 +116,12 @@ function Data.load(player: Player): any?
 			if profile then profile:EndSession() end
 			return nil
 		end
+		migrate(profile.Data) -- sebelum Reconcile: plants = {} dari template membuat tanaman v1 terhapus
 		profile:Reconcile()
-		migrate(profile.Data)
 		profile:AddUserId(player.UserId)
+		profile.OnSave:Connect(function()
+			profile.Data.lastSeen = os.time()
+		end)
 		profiles[player] = profile
 		return profile.Data
 	end
@@ -105,8 +141,12 @@ function Data.load(player: Player): any?
 	end
 
 	profile:AddUserId(player.UserId)
+	migrate(profile.Data) -- sebelum Reconcile, lihat di atas
 	profile:Reconcile()
-	migrate(profile.Data)
+
+	profile.OnSave:Connect(function()
+		profile.Data.lastSeen = os.time()
+	end)
 
 	profile.OnSessionEnd:Connect(function()
 		if profiles[player] == profile then
@@ -138,6 +178,17 @@ function Data.release(player: Player)
 		profile.Data.lastSeen = os.time()
 		profile:EndSession()
 	end
+end
+
+-- Pesan persisten ke profil pemain, juga saat ia offline atau di server lain. Yield; false kalau server sedang tutup.
+function Data.sendMessage(userId: number, message: any): boolean
+	return store:MessageAsync("User_" .. userId, message)
+end
+
+-- fn(message, processed): pesan yang belum di-processed() dikirim lagi di sesi berikutnya.
+function Data.onMessage(player: Player, fn: (any, () -> ()) -> ())
+	local profile = profiles[player]
+	if profile then profile:MessageHandler(fn) end
 end
 
 -- VersionQuery untuk rollback admin

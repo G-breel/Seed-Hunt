@@ -8,6 +8,8 @@ local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
+local EventSystem = require(Shared:WaitForChild("EventSystem")) :: any
+local RemoteRegistry = require(Shared:WaitForChild("RemoteRegistry")) :: any
 local Strings = require(Shared:WaitForChild("Strings")) :: any
 local State = require(script.Parent:WaitForChild("State")) :: any
 local PlantModel = require(script.Parent:WaitForChild("PlantModel")) :: any
@@ -100,8 +102,33 @@ label({
 
 local restock = label({
 	Position = UDim2.fromOffset(18, 44),
-	Size = UDim2.new(1, -100, 0, 22),
+	Size = UDim2.new(1, -220, 0, 22),
 }, panel)
+
+local skipBtn = make("TextButton", {
+	Name = "SkipRestock",
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -78, 0, 38),
+	Size = UDim2.fromOffset(124, 32),
+	BackgroundColor3 = Color3.fromHex("3FA9F5"),
+	Font = Enum.Font.FredokaOne,
+	TextSize = 15,
+	TextColor3 = WHITE,
+	Text = Strings.t("shop_skip_restock", 15),
+}, panel)
+round(skipBtn, 12)
+skipBtn.Activated:Connect(function()
+	local rf = RemoteRegistry.getRemote("SkipRestockDiamonds")
+	if not (rf and rf:IsA("RemoteFunction")) then return end
+	local called, ok, err = pcall(rf.InvokeServer, rf)
+	if not called then
+		State.toast("err_notready")
+	elseif ok then
+		State.toast("shop_restocked")
+	else
+		State.toast("err_" .. tostring(err))
+	end
+end)
 
 local close = make("TextButton", {
 	Name = "Close",
@@ -158,7 +185,7 @@ local function icon(seedId: string, parent: Instance)
 	end
 end
 
-type Row = { stock: TextLabel, buy: TextButton }
+type Row = { stock: TextLabel, buy: TextButton, price: TextLabel }
 local rows: { [string]: Row } = {}
 local busy = false
 local refresh: () -> ()
@@ -220,7 +247,7 @@ for order, seedId in Config.Order do
 		TextSize = 16,
 	}, row)
 
-	label({
+	local priceLabel = label({
 		AnchorPoint = Vector2.new(1, 0),
 		Position = UDim2.new(1, -10, 0, 4),
 		Size = UDim2.fromOffset(112, 22),
@@ -244,7 +271,7 @@ for order, seedId in Config.Order do
 		buy(seedId)
 	end)
 
-	rows[seedId] = { stock = stock, buy = button }
+	rows[seedId] = { stock = stock, buy = button, price = priceLabel }
 end
 
 function refresh()
@@ -257,17 +284,20 @@ function refresh()
 	end
 	local now = workspace:GetServerTimeNow()
 	local window = Config.StockWindow(math.floor(now))
-	local stocks = Config.StockFor(window)
-	local bought = if snap.bought and snap.bought.w == window then snap.bought else {}
+	local roll = snap.shopRoll or 0
+	local stocks = Config.StockFor(window + roll)
+	local bought = if snap.bought and snap.bought.w == window and (snap.bought.r or 0) == roll then snap.bought else {}
 
 	restock.Text = Strings.t("shop_restock", duration((window + 1) * Config.RestockSeconds - now))
 
 	for seedId, row in rows do
+		local unitPrice = EventSystem.discountedPrice(Config.Seeds[seedId].price, math.floor(now))
+		row.price.Text = Strings.t("shop_price", unitPrice)
 		local left = math.max(0, (stocks[seedId] or 0) - (bought[seedId] or 0))
 		row.stock.Text = Strings.t("shop_stock", left)
 		row.buy.Text = Strings.t(if left > 0 then "shop_buy" else "shop_soldout")
 		-- Koin kurang: abu-abu tapi tetap bisa ditekan supaya muncul pesan dari server.
-		local canBuy = left > 0 and snap.coins >= Config.Seeds[seedId].price
+		local canBuy = left > 0 and snap.coins >= unitPrice
 		row.buy.BackgroundColor3 = if canBuy then GREEN else GREY
 		row.buy.Active = left > 0
 		row.buy.AutoButtonColor = left > 0
@@ -353,15 +383,13 @@ local function sell()
 	end
 end
 
-for stall, key in { Toko = "act_shop", Lapak = "act_sell" } do
-	task.spawn(function()
-		local part = workspace:WaitForChild("Map"):WaitForChild(stall):WaitForChild("Counter")
-		local prompt = part:FindFirstChildWhichIsA("ProximityPrompt")
-		if prompt then
-			prompt.ActionText = Strings.t(key)
-		end
-	end)
-end
+local PROMPT_KEYS = { ShopPrompt = "act_shop", SellPrompt = "act_sell" }
+ProximityPromptService.PromptShown:Connect(function(prompt)
+	local key = PROMPT_KEYS[prompt.Name]
+	if key then
+		prompt.ActionText = Strings.t(key)
+	end
+end)
 
 ProximityPromptService.PromptTriggered:Connect(function(prompt)
 	if prompt.Name == "ShopPrompt" then
@@ -370,6 +398,8 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt)
 		end
 	elseif prompt.Name == "SellPrompt" then
 		sell()
+	elseif prompt.Name == "ForestPrompt" then
+		State.toast("forest_locked")
 	end
 end)
 

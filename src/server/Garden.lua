@@ -3,9 +3,13 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local MutationSystem = require(ReplicatedStorage.Shared.MutationSystem)
 local Soil = require(ReplicatedStorage.Shared.Soil)
+local ToolShopConfig = require(ReplicatedStorage.Shared.ToolShopConfig)
+local DailyQuests = require(script.Parent.DailyQuests)
 local Data = require(script.Parent.Data)
 local Remotes = require(script.Parent.Remotes)
+local WeatherSystem = require(script.Parent.WeatherSystem)
 
 local Garden = {}
 
@@ -53,12 +57,17 @@ do
 	assert(math.abs(sum / 100000 - 1.05) <= 0.02, "rata-rata BandFactor salah")
 end
 
+local function effectiveGrow(entry: any): number
+	local mult = if typeof(entry.b) == "number" and entry.b > 1 then entry.b else 1
+	return math.max(5, math.floor(Config.Seeds[entry.s].grow / mult))
+end
+
 local function addReplica(model: any, key: string, entry: any)
 	local plant = Instance.new("Folder")
 	plant.Name = key
 	plant:SetAttribute("s", entry.s)
 	plant:SetAttribute("t", entry.t)
-	plant:SetAttribute("g", Config.Seeds[entry.s].grow)
+	plant:SetAttribute("g", effectiveGrow(entry))
 	plant:SetAttribute("x", entry.x)
 	plant:SetAttribute("z", entry.z)
 	plant:SetAttribute("m", Config.MutKey(entry.m))
@@ -149,6 +158,134 @@ local function isCoord(v: any): boolean
 end
 assert(not isCoord(0 / 0) and not isCoord(math.huge) and not isCoord("1") and isCoord(-12.5))
 
+local function activeGrowthMultiplier(data: any, now: number): number
+	local tools = data.activeTools
+	if typeof(tools) ~= "table" then return 1 end
+	local fert = if (tools.fertilizerUntil or 0) > now then (tools.fertilizerMult or 1.2) else nil
+	local potion = (tools.growthPotionUntil or 0) > now
+	local sprinkler = if (tools.sprinklerUntil or 0) > now then 1.5 else nil
+	local water = if (tools.waterUntil or 0) > now then 1.2 else nil
+	local extra = if sprinkler and water then math.max(sprinkler, water) else (sprinkler or water)
+	return ToolShopConfig.getHighestGrowthMultiplier(fert, potion, extra)
+end
+
+local function activeLuckMultiplier(data: any, now: number): number
+	local tools = data.activeTools
+	if typeof(tools) == "table" and (tools.luckPotionUntil or 0) > now then
+		return 2
+	end
+	return 1
+end
+
+local function applyBoostToExistingPlants(model: any?, data: any, mult: number)
+	if mult <= 1 then return end
+	local plantsFolder = if model then model:FindFirstChild("Plants") else nil
+	for key, entry in data.plants do
+		if Config.Seeds[entry.s] and (entry.b or 1) < mult then
+			entry.b = mult
+			if plantsFolder then
+				local replica = plantsFolder:FindFirstChild(key)
+				if replica then
+					replica:SetAttribute("g", effectiveGrow(entry))
+				end
+			end
+		end
+	end
+end
+
+local function consumeToolOrItem(data: any, id: string): boolean
+	if data.toolUses and (data.toolUses[id] or 0) > 0 then
+		data.toolUses[id] -= 1
+		if data.toolUses[id] <= 0 then data.toolUses[id] = nil end
+		return true
+	end
+	if data.items and (data.items[id] or 0) > 0 then
+		data.items[id] -= 1
+		if data.items[id] <= 0 then data.items[id] = nil end
+		return true
+	end
+	return false
+end
+
+function Garden.useTool(player: Player?, data: any, toolId: string, targetPlantId: any, nowOverride: number?): (boolean, string?)
+	if typeof(toolId) ~= "string" then return false, "bad" end
+	local now = nowOverride or os.time()
+	data.activeTools = data.activeTools or {}
+	local tools = data.activeTools
+	local model = if player then owned[player] else nil
+
+	if toolId == "KalengSiram" then
+		if (tools.waterCooldownUntil or 0) > now then return false, "cooldown" end
+		tools.waterUntil = now + 20
+		tools.waterCooldownUntil = now + 30
+		applyBoostToExistingPlants(model, data, activeGrowthMultiplier(data, now))
+		return true, nil
+	elseif toolId == "Sprinkler" then
+		if not consumeToolOrItem(data, toolId) then return false, "no_item" end
+		tools.sprinklerUntil = math.max(tools.sprinklerUntil or now, now) + 900
+		applyBoostToExistingPlants(model, data, activeGrowthMultiplier(data, now))
+		return true, nil
+	elseif toolId == "PupukBiasa" or toolId == "PupukSuper" then
+		if not consumeToolOrItem(data, toolId) then return false, "no_item" end
+		local mult = if toolId == "PupukSuper" then 1.5 else 1.2
+		tools.fertilizerUntil = math.max(tools.fertilizerUntil or now, now) + (if toolId == "PupukSuper" then 300 else 180)
+		tools.fertilizerMult = math.max(tools.fertilizerMult or 1, mult)
+		applyBoostToExistingPlants(model, data, activeGrowthMultiplier(data, now))
+		return true, nil
+	elseif toolId == "PotionGrowth" then
+		if not consumeToolOrItem(data, toolId) then return false, "no_item" end
+		tools.growthPotionUntil = math.max(tools.growthPotionUntil or now, now) + 300
+		applyBoostToExistingPlants(model, data, activeGrowthMultiplier(data, now))
+		return true, nil
+	elseif toolId == "PotionLuck" then
+		if not consumeToolOrItem(data, toolId) then return false, "no_item" end
+		tools.luckPotionUntil = math.max(tools.luckPotionUntil or now, now) + 300
+		return true, nil
+	elseif toolId == "Gunting" then
+		local removeKey: string? = nil
+		if targetPlantId ~= nil and data.plants[tostring(targetPlantId)] then
+			removeKey = tostring(targetPlantId)
+		else
+			-- Pilih tanaman terbaru yang belum matang (atau tanaman apa saja jika semua matang)
+			local newestT = -1
+			for k, e in data.plants do
+				if e.t > newestT then
+					newestT = e.t
+					removeKey = k
+				end
+			end
+		end
+		if not removeKey then return false, "empty" end
+		if not consumeToolOrItem(data, toolId) then return false, "no_item" end
+		data.plants[removeKey] = nil
+		if model then
+			local replica = model.Plants:FindFirstChild(removeKey)
+			if replica then replica:Destroy() end
+		end
+		return true, nil
+	elseif toolId == "PetiPanenKecil" then
+		if not consumeToolOrItem(data, toolId) then return false, "no_item" end
+		data.seeds = data.seeds or {}
+		data.seeds.Wortel = math.min(Config.MaxStacks, (data.seeds.Wortel or 0) + 2)
+		data.seeds.Tomat = math.min(Config.MaxStacks, (data.seeds.Tomat or 0) + 1)
+		return true, nil
+	elseif toolId == "PetiPanenMingguan" then
+		if not consumeToolOrItem(data, toolId) then return false, "no_item" end
+		data.seeds = data.seeds or {}
+		data.seeds.Wortel = math.min(Config.MaxStacks, (data.seeds.Wortel or 0) + 3)
+		data.seeds.Tomat = math.min(Config.MaxStacks, (data.seeds.Tomat or 0) + 2)
+		data.items = data.items or {}
+		data.items.PotionGrowth = (data.items.PotionGrowth or 0) + 1
+		return true, nil
+	elseif toolId == "TelurHias" then
+		if not consumeToolOrItem(data, toolId) then return false, "no_item" end
+		data.coins += 25
+		data.diamonds += 1
+		return true, nil
+	end
+	return false, "unknown_tool"
+end
+
 Remotes.handle("Plant", function(player, data, x: any, z: any, seedId: any)
 	if not isCoord(x) or not isCoord(z) then return false, "bad" end
 	local px, pz = Soil.round(x), Soil.round(z)
@@ -162,18 +299,21 @@ Remotes.handle("Plant", function(player, data, x: any, z: any, seedId: any)
 	if not model then return false, "notready" end
 	if not Remotes.near(player, Soil.world(model, top, px, pz), Config.UseDistance) then return false, "far" end
 
+	local now = os.time()
 	data.seeds[seedId] = if have > 1 then have - 1 else nil
 	local key = tostring(data.nextPlant)
 	data.nextPlant += 1
-	local entry: any = { x = px, z = pz, s = seedId, t = os.time(), w = rollWeight(rng) }
-	local r = rng:NextNumber()
-	if r < Config.ChancePelangi then
-		Config.AddMut(entry, "pelangi")
-	elseif r < Config.ChancePelangi + Config.ChanceEmas then
-		Config.AddMut(entry, "emas")
+	local mult = activeGrowthMultiplier(data, now)
+	local entry: any = { x = px, z = pz, s = seedId, t = now, w = rollWeight(rng), b = if mult > 1 then mult else nil }
+	local weather = (WeatherSystem.Weathers :: any)[ReplicatedStorage:GetAttribute("weather") or ""]
+	local luckMult = (if weather then weather.mutationMultiplier else 1) * activeLuckMultiplier(data, now)
+	for _, mutId in MutationSystem.rollPlant(seedId, luckMult, rng) do
+		Config.AddMut(entry, mutId)
 	end
 	data.plants[key] = entry
 	addReplica(model, key, data.plants[key])
+	data.stats.planted += 1
+	DailyQuests.recordProgress(data, "plant", 1)
 	Remotes.step(data, 0)
 	Remotes.push(player)
 	return true
@@ -185,7 +325,7 @@ Remotes.handle("Harvest", function(player, data, id: any)
 	local entry = data.plants[key]
 	if not entry then return false, "empty" end
 	local seedId = entry.s
-	if os.time() - entry.t < Config.Seeds[seedId].grow then return false, "notripe" end
+	if os.time() - entry.t < effectiveGrow(entry) then return false, "notripe" end
 	local mutations = entry.m
 	if not mutations and not data.firstMut and data.harvests >= 4 then mutations = { basah = true } end -- mutasi pertama dijamin
 	local w = entry.w or 1
@@ -202,6 +342,7 @@ Remotes.handle("Harvest", function(player, data, id: any)
 	data.harvests += 1
 	local replica = model.Plants:FindFirstChild(key)
 	if replica then replica:Destroy() end
+	DailyQuests.recordProgress(data, "harvest", 1)
 	Remotes.step(data, 1)
 	Remotes.push(player)
 	return true, hkey, w

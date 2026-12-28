@@ -1,0 +1,203 @@
+{
+  "creatorUserId": "7416576273",
+  "creatorName": "g_breel",
+  "total": 36,
+  "models": {
+    "sv-akar": {
+      "assetId": "74875760901849",
+      "file": "sv-akar_rig.glb",
+      "uploadedBy": "cc",
+      "moderationState": "Approved"
+    },
+    "sv-batu": {
+      "assetId": "85633501712947",
+      "file": "sv-batu_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-batu-lumut": {
+      "assetId": "138294883105807",
+      "file": "sv-batu-lumut_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-bos-beruang": {
+      "assetId": "108632275985493",
+      "file": "sv-bos-beruang_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-bunga": {
+      "assetId": "75745562005623",
+      "file": "sv-bunga_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-gerbang-hutan": {
+      "assetId": "114885711900164",
+      "file": "sv-gerbang-hutan_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-jamur": {
+      "assetId": "111340357425411",
+      "file": "sv-jamur_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-kaleng-siram": {
+      "assetId": "78044290261274",
+      "file": "sv-kaleng-siram_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-kios": {
+      "assetId": "76171704794250",
+      "file": "sv-kios_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-laba-laba-mutan": {
+      "assetId": "125582820962246",
+      "file": "sv-laba-laba-mutan_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-lapak": {
+      "assetId": "86447134964673",
+      "file": "sv-lapak_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-lencana-berlian": {
+      "assetId": "95876283118742",
+      "file": "sv-lencana-berlian_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-lencana-emas": {
+      "assetId": "110949504907124",
+      "file": "sv-lencana-emas_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-lencana-master": {
+      "assetId": "113984563092185",
+      "file": "sv-lencana-master_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-lencana-perak": {
+      "assetId": "112690820486935",
+      "file": "sv-lencana-perak_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-lencana-perunggu": {
+      "assetId": "97372973993736",
+      "file": "sv-lencana-perunggu_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-pagar": {
+      "assetId": "111935180770343",
+      "file": "sv-pagar_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-palu": {
+      "assetId": "77619978559097",
+      "file": "sv-palu_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-papan-nama": {
+      "assetId": "123038040761520",
+      "file": "sv-papan-nama_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-papan-ranking": {
+      "assetId": "100178810710822",
+      "file": "sv-papan-ranking_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-pedang": {
+      "assetId": "97511755498602",
+      "file": "sv-pedang_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-petak-spesial": {
+      "assetId": "137342701562640",
+      "file": "sv-petak-spesial_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-petak-tanah": {
+      "assetId": "107359775870229",
+      "file": "sv-petak-tanah_rig.glb",
+      "uploadedBy": "cc"
+    },
+    "sv-podium": {
+      "assetId": "135794114303414",
+      "file": "sv-podium_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-pohon-hutan-1": {
+      "assetId": "98413698209143",
+      "file": "sv-pohon-hutan-1_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-pohon-hutan-2": {
+      "assetId": "77680731852486",
+      "file": "sv-pohon-hutan-2_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-pohon-hutan-3": {
+      "assetId": "104704725379233",
+      "file": "sv-pohon-hutan-3_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-pohon-kebun": {
+      "assetId": "74217100650777",
+      "file": "sv-pohon-kebun_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-potion": {
+      "assetId": "71522758371031",
+      "file": "sv-potion_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-pupuk": {
+      "assetId": "138569384776208",
+      "file": "sv-pupuk_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-semak": {
+      "assetId": "84532577259032",
+      "file": "sv-semak_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-semak-duri": {
+      "assetId": "135913794145208",
+      "file": "sv-semak-duri_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-serigala-mutan": {
+      "assetId": "118210596874139",
+      "file": "sv-serigala-mutan_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-sprinkler": {
+      "assetId": "122821542978030",
+      "file": "sv-sprinkler_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-tongkat": {
+      "assetId": "89115700145582",
+      "file": "sv-tongkat_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    },
+    "sv-ular-mutan": {
+      "assetId": "133378170948966",
+      "file": "sv-ular-mutan_rig.glb",
+      "uploadedBy": "ag",
+      "moderationState": "Approved"
+    }
+  }
+}

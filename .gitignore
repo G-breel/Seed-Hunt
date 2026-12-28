@@ -26,13 +26,18 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Imports besar (aset 3D, audio) — commit ikon kecil saja
-imports/model/*.fbx
-imports/model/*.gltf
-imports/model/*.glb
+# Imports besar (aset 3D, audio, pack zip) — commit ikon & skrip saja
+imports/model/**/*.fbx
+imports/model/**/*.gltf
+imports/model/**/*.glb
+imports/model/out_*/
+imports/model/__pycache__/
+imports/quaternius/
 imports/audio/
 imports/texture/*.png
 imports/texture/*.webp
+*.zip
+Folk Stud-Voxel Model Skill/
 
 # Claude internal
 .claude/settings.local.json

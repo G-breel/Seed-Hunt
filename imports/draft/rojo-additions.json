@@ -1,0 +1,56 @@
+{
+  "_comment": "Snippet tambahan untuk default.project.json SeedHunt (AG-T2). Path ServerScriptService.SeedHunt & StarterPlayerScripts.SeedHunt mengikuti default.project.json repo.",
+  "ReplicatedStorage": {
+    "Shared": {
+      "SeedRarity": { "$path": "src/shared/SeedRarity.luau" },
+      "LocalizationEntries": { "$path": "src/shared/LocalizationEntries.luau" },
+      "MutationSystem": { "$path": "src/shared/MutationSystem.luau" },
+      "CompetitionScoring": { "$path": "src/shared/CompetitionScoring.luau" },
+      "ToolShopConfig": { "$path": "src/shared/ToolShopConfig.luau" },
+      "AchievementsConfig": { "$path": "src/shared/AchievementsConfig.luau" },
+      "RemoteRegistry": { "$path": "src/shared/RemoteRegistry.luau" },
+      "AudioAssets": { "$path": "src/shared/AudioAssets.luau" },
+      "BalanceSheet": { "$path": "src/shared/BalanceSheet.luau" },
+      "EventSystem": { "$path": "src/shared/EventSystem.luau" }
+    },
+    "Tests": {
+      "$path": "imports/draft/tests"
+    }
+  },
+  "ServerScriptService": {
+    "SeedHunt": {
+      "WeatherSystem": { "$path": "src/server/WeatherSystem.luau" },
+      "LoginStreak": { "$path": "src/server/LoginStreak.luau" },
+      "DailyQuests": { "$path": "src/server/DailyQuests.luau" },
+      "CodeRedeemSystem": { "$path": "src/server/CodeRedeemSystem.luau" },
+      "SeedShop": { "$path": "src/server/SeedShop.luau" },
+      "ToolShop": { "$path": "src/server/ToolShop.luau" },
+      "SafetyNet": { "$path": "src/server/SafetyNet.luau" },
+      "ReceiptHandler": { "$path": "src/server/ReceiptHandler.luau" },
+      "PolicyCheck": { "$path": "src/server/PolicyCheck.luau" },
+      "DiamondEconomy": { "$path": "src/server/DiamondEconomy.luau" },
+      "TradeSystem": { "$path": "src/server/TradeSystem.luau" },
+      "LeaderboardStore": { "$path": "src/server/LeaderboardStore.luau" },
+      "WeeklyJudging": { "$path": "src/server/WeeklyJudging.luau" },
+      "GamePassHandler": { "$path": "src/server/GamePassHandler.luau" },
+      "GiftingSystem": { "$path": "src/server/GiftingSystem.luau" },
+      "ChatSetup": { "$path": "src/server/ChatSetup.luau" },
+      "ReportBlock": { "$path": "src/server/ReportBlock.luau" },
+      "AnalyticsLogger": { "$path": "src/server/AnalyticsLogger.luau" },
+      "ForestMatchmaking": { "$path": "src/server/ForestMatchmaking.luau" },
+      "WildSeeds": { "$path": "src/server/WildSeeds.luau" },
+      "CombatSystem": { "$path": "src/server/CombatSystem.luau" },
+      "PvPSystem": { "$path": "src/server/PvPSystem.luau" },
+      "ServerValidation": { "$path": "src/server/ServerValidation.luau" },
+      "MapLayout": { "$path": "src/server/MapLayout.luau" }
+    }
+  },
+  "StarterPlayer": {
+    "StarterPlayerScripts": {
+      "SeedHunt": {
+        "MutationVisuals": { "$path": "src/client/MutationVisuals.luau" },
+        "HighlightManager": { "$path": "src/client/HighlightManager.luau" }
+      }
+    }
+  }
+}

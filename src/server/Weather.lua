@@ -1,4 +1,5 @@
 --!strict
+-- DIFF (AG-R1 Fix #1): Pindahkan cek LiveConfig.flag("WeatherEnabled") sebelum ReplicatedStorage:SetAttribute("weather", ...) agar kill switch tidak bocor ke client.
 -- ServerScriptService.SeedHunt.Weather: cuaca aktif (attribute "weather" di ReplicatedStorage) dan tick mutasi.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -24,8 +25,8 @@ task.spawn(function()
 	while true do
 		task.wait(1)
 		local weather = current()
-		ReplicatedStorage:SetAttribute("weather", if weather then weather.id else "")
 		if not LiveConfig.flag("WeatherEnabled") then weather = nil end
+		ReplicatedStorage:SetAttribute("weather", if weather then weather.id else "")
 		if weather ~= active then
 			active, nextTick = weather, os.clock() + Config.WeatherTick
 		elseif weather and os.clock() >= nextTick then

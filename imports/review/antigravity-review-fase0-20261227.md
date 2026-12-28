@@ -1,0 +1,30 @@
+# Review Kode Fase 0 — Seed Hunt (2026-12-27)
+
+Direview oleh **Antigravity** (read-only terhadap `src/`).
+Cakupan: `docs/desain/fase0.md`, `default.project.json`, `rokit.toml`, `src/server/Data.lua`, `src/server/LiveConfig.lua`, `src/server/Admin.lua`, `src/server/Weather.lua`, `src/server/Remotes.lua`, `src/server/Main.server.lua`, `src/server/Garden.lua`, `src/server/Shop.lua`, dan integrasi `src/shared/ProfileStore.lua`.
+
+---
+
+## Ringkasan Kepatuhan Fase 0
+
+| Item | Status | Catatan |
+|---|---|---|
+| ProfileStore (`StartSessionAsync`, `Reconcile`, `EndSession`, `AddUserId`) | Lulus (dengan catatan) | Migrasi v1→v3, `Mock` fallback Studio, dan `VersionQuery` tersedia; `lastSeen` hanya diperbarui saat `EndSession`, belum saat auto-save / `OnLastSave`. |
+| `LiveConfig` (`ConfigService` + fallback) | Sebagian | Wrapper dan listener `UpdateAvailable` ada, tetapi `WeatherEnabled` bocor ke client attribute, angka lain belum dibaca oleh modul, dan `GetConfigAsync()` yield di top-level. |
+| `Admin.lua` (`--!strict`, allowlist, rate limit, `BanAsync`) | Lulus (dengan catatan) | Terintegrasi di `Main.server.lua`; ada bug resolusi nama online vs `GetUserIdFromNameAsync`, `cmdReset` belum reset field v3, dan listener client `AdminReply` belum ada. |
+| `leaderstats` Koin + Diamond | Lulus | Diinisialisasi di `Main.server.lua` dan diperbarui di `Remotes.push`. |
+
+---
+
+## Temuan Bug, Race Condition, dan Saran Perbaikan
+
+| # | Temuan | Severity | File:Line | Saran |
+|---|---|---|---|---|
+| 1 | **Kill switch `WeatherEnabled` tetap mengirim cuaca ke client:** `ReplicatedStorage:SetAttribute("weather", ...)` dipanggil di baris 27 *sebelum* `if not LiveConfig.flag("WeatherEnabled") then weather = nil end` di baris 28. Akibatnya meski `WeatherEnabled = false`, client tetap menampilkan banner cuaca dan VFX hujan/badai/meteor. | Tinggi | [Weather.lua](../../src/server/Weather.lua#L26-L28) | Pindahkan cek `if not LiveConfig.flag("WeatherEnabled") then weather = nil end` ke atas sebelum `ReplicatedStorage:SetAttribute("weather", ...)`. |
+| 2 | **`LiveConfig` memblokir startup `Main.server.lua`:** `ConfigService:GetConfigAsync()` dipanggil sinkron di top-level modul `LiveConfig.lua`, yang di-require berantai dari `Main.server.lua` sebelum `Players.PlayerAdded:Connect(onJoin)`. Jika `GetConfigAsync()` lambat/hang, seluruh init server tertahan. | Sedang | [LiveConfig.lua](../../src/server/LiveConfig.lua#L24-L39), [Main.server.lua](../../src/server/Main.server.lua#L8-L46) | Jalankan `ConfigService:GetConfigAsync()` di dalam `task.spawn` agar `require(LiveConfig)` langsung kembali memakai `DEFAULTS`. |
+| 3 | **`lastSeen` tidak ter-update saat auto-save / shutdown `ProfileStore`:** `profile.Data.lastSeen = os.time()` hanya ditulis di `Data.release` sebelum `profile:EndSession()`. Jika server crash atau `BindToClose` internal `ProfileStore` menutup sesi lebih dulu (`OnLastSave`), `lastSeen` tetap nilai lama (atau `0`), membuat hitung `OfflineCap` saat rejoin berikutnya meleset. | Sedang | [Data.lua](../../src/server/Data.lua#L101-L134) | Hook `profile.OnSave:Connect(function() profile.Data.lastSeen = os.time() end)` dan/atau `OnLastSave` di `Data.load`. |
+| 4 | **`LiveConfig` angka non-flag belum terhubung:** `RestockSeconds`, `OfflineCap`, `MaxBuy`, `MaxStacks`, dan `RateLimit` ada di `LiveConfig.DEFAULTS`, tetapi `Remotes.lua`, `Garden.lua`, dan `Shop.lua` masih membaca `Config.*` statis. | Sedang | [LiveConfig.lua](../../src/server/LiveConfig.lua#L12-L16), [Remotes.lua](../../src/server/Remotes.lua#L36), [Garden.lua](../../src/server/Garden.lua#L101), [Shop.lua](../../src/server/Shop.lua#L14-L23) | Ganti pembacaan `Config.RateLimit` / `OfflineCap` / `MaxBuy` / `MaxStacks` di server agar memanggil `LiveConfig.get(...)` (atau biarkan `Config.RestockSeconds` statis jika client juga butuh nilai sinkron untuk hitung mundur UI). |
+| 5 | **`Admin.cmdBan` salah resolve pemain lokal/DisplayName:** `resolveUserId` memanggil `Players:GetUserIdFromNameAsync` sebelum `findOnline`. Saat tes di Studio (mis. `Player1` ber-ID `-1`) atau ban via DisplayName / `"me"`, query bisa cocok ke akun Roblox publik yang salah. | Sedang | [Admin.lua](../../src/server/Admin.lua#L65-L70), [Admin.lua](../../src/server/Admin.lua#L142-L150) | Cek `findOnline(targetName, admin)` dulu di `cmdBan` (kecuali input angka murni), baru fallback ke `GetUserIdFromNameAsync`. |
+| 6 | **`Data.load` cek `DataStoreState == "NoAccess"` saat boot masih `"NotReady"`:** Saat pemain pertama masuk tepat setelah server start, `ProfileStore.DataStoreState` masih `"NotReady"`, sehingga kondisi `DataStoreState == "NoAccess"` di baris 70 dilewati untuk pemain pertama (tetap aman karena `ProfileStore` otomatis memakai `MockStore`, tetapi `volatile[player1]` jadi `false` sementara `volatile[player2]` jadi `true`). | Kecil | [Data.lua](../../src/server/Data.lua#L69-L87) | Tidak perlu cabang terpisah untuk `store.Mock`, atau cek `not profile:IsActive()` / `ProfileStore.DataStoreState ~= "Access"` setelah `StartSessionAsync`. |
+| 7 | **`Admin.cmdReset` belum mereset field v3 & `AdminReply` belum ada listener client:** `cmdReset` belum mereset `items`, `pending`, `loginStreak`, `lastLogin`; belum ada `LocalScript` yang mendengarkan `AdminReply.OnClientEvent`; `ALLOWLIST` masih kosong `{}`. | Kecil | [Admin.lua](../../src/server/Admin.lua#L14-L31), [Admin.lua](../../src/server/Admin.lua#L110-L137) | Reset field v3 di `cmdReset`, isi `ALLOWLIST` sebelum rilis, dan pasang listener `AdminReply` → `RBXSystem:DisplaySystemMessage` di client. |
+| 8 | **`ProfileStore.lua` tereplikasi ke client:** `default.project.json` memetakan `src/shared` ke `ReplicatedStorage.Shared`, sehingga modul 64 KB `ProfileStore.lua` ikut ter-replikasi ke client padahal hanya dipakai server. | Kecil | [default.project.json](../../default.project.json#L4-L13), [Data.lua](../../src/server/Data.lua#L6) | Opsional: pindahkan `ProfileStore.lua` ke folder server (`src/server/` atau `ServerStorage`) saat merapikan struktur Rojo. |

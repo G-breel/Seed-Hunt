@@ -445,7 +445,85 @@ Catatan untuk AI berikutnya (Claude Code / sesi lain) agar tahu apa yang sudah d
 - **Belum dikerjakan:** Tugas N (Review Balance Fase 2) & code review tiap fase (menunggu Claude Code selesai implementasi), serta Tugas O–Q (Fase 4).
 - **Langkah berikutnya untuk Claude Code:** Import ke-3 model alat (`blender-pupuk.fbx`, `blender-potion.fbx`, `blender-kaleng-siram.fbx`) ke Studio saat masuk Fase 2.
 
+### 2026-12-27 — Antigravity | Review Kode Fase 0
+- **Selesai:** Review implementasi Fase 0 (`ProfileStore.lua`, `Data.lua`, `LiveConfig.lua`, `Admin.lua`, `Weather.lua`, `Remotes.lua`, `Main.server.lua`, `default.project.json`) → disimpan ke `imports/review/antigravity-review-fase0-20261227.md`.
+- **Temuan utama (8 temuan):**
+  1. `[Tinggi]` `Weather.lua`: `SetAttribute("weather", ...)` dipanggil sebelum cek `LiveConfig.flag("WeatherEnabled")` (cuaca tetap tampil di client saat kill switch mati).
+  2. `[Sedang]` `LiveConfig.lua`: `ConfigService:GetConfigAsync()` yield di top-level modul (menahan startup `Main.server.lua` sebelum `PlayerAdded:Connect`).
+  3. `[Sedang]` `Data.lua`: `lastSeen` hanya ditulis di `Data.release`, belum di `profile.OnSave` / `OnLastSave`.
+  4. `[Sedang]` `LiveConfig.lua`: nilai numerik (`RateLimit`, `OfflineCap`, `MaxBuy`, `MaxStacks`, `RestockSeconds`) belum dipakai oleh `Remotes`/`Garden`/`Shop`.
+  5. `[Sedang]` `Admin.lua`: `cmdBan` memanggil `GetUserIdFromNameAsync` sebelum `findOnline` (berisiko salah target di Studio/DisplayName).
+  6. `[Kecil]` `Data.lua` (`NoAccess` vs `"NotReady"`), `Admin.lua` (`cmdReset` field v3 + `AdminReply` listener client + `ALLOWLIST`), dan `default.project.json` (`ProfileStore` tereplikasi di `ReplicatedStorage.Shared`).
+- **Langkah berikutnya untuk Claude Code:** Terapkan perbaikan dari `imports/review/antigravity-review-fase0-20261227.md` ke `src/` (terutama temuan #1–#5).
+
 ### 2026-12-27 — ChatGPT | String detail Toko Alat Fase 2
 
 - [String detail Toko Alat](../imports/chatgpt-strings-fase2-toko-20261227.md) memuat 9 key ID–EN untuk Tugas 5. Key dan placeholder sudah diperiksa terhadap brief Obsidian dan paket sebelumnya.
 - Claude Code memasang string di UI dan mencocokkan harga isi ulang stok serta batas inventori dengan konfigurasi yang berlaku.
+
+### 2026-12-27 — Antigravity | Model 3D Kompetisi Fase 4 (Tugas O–Q, 7 FBX)
+- **Selesai (via Blender CLI `F:\apk\blender\blender.exe`, low-poly solid color, origin dasar tengah):**
+  - Tugas O: `imports/model/blender-papan-ranking.py` → `blender-papan-ranking.fbx` (180 tri ≤ 800, lebar 10.50 stud, tinggi 8.05 stud)
+  - Tugas P: `imports/model/blender-petak-spesial.py` → `blender-petak-spesial.fbx` (192 tri ≤ 250, tinggi 0.50 stud, ring emas)
+  - Tugas Q: `imports/model/blender-lencana.py` → 5 file FBX: `blender-lencana-perunggu.fbx` (44 tri), `blender-lencana-perak.fbx` (48 tri), `blender-lencana-emas.fbx` (52 tri), `blender-lencana-berlian.fbx` (44 tri), `blender-lencana-master.fbx` (52 tri) — seluruhnya ≤ 60 tri, tinggi 0.99 stud.
+- **Status Antigravity sekarang:** Seluruh tugas mandiri Blender 3D (Fase 1, 2, 4) sudah selesai. Sisa tugas menunggu Claude Code menyelesaikan implementasi Fase 1–5 (review kode & balance Fase 2) dan Fase 7 (model Fase 8 hutan).
+
+### 2026-12-27 — ChatGPT | Mutasi, kompetisi, dan marketing
+
+- **Tugas 6:** [Mutasi dan cuaca](../imports/chatgpt-strings-mutasi-cuaca-20261227.md) memuat 14 key ID–EN. Pengumuman meteor memakai `wx_meteor_banner` agar nama pendek `wx_meteor` tetap bisa dipakai. Deskripsi mengikuti mekanik yang terdokumentasi.
+- **Tugas 7:** [Kompetisi dan peringkat](../imports/chatgpt-strings-kompetisi-20261227.md) memuat 18 key ID–EN. Hadiah partisipasi di brief adalah 5 berlian. Cocokkan dengan konfigurasi kompetisi saat memasang UI.
+- **Tugas 8:** [Teks peluncuran](../imports/chatgpt-marketing-20261227.md) memuat deskripsi halaman Roblox di bawah 1.000 karakter per bahasa, tiga judul thumbnail, satu tagline, dan lima fitur dalam ID–EN.
+- Key dan placeholder kedua paket UI sudah dicek. Claude Code menangani pemasangan dan uji di Studio. Proofread lintas paket menunggu semua string terpasang sesuai Timeline.
+
+### 2026-12-27 — ChatGPT | Ronde 3
+
+- **GPT-IK:** 10 ikon mutasi PNG 64 × 64 transparan di `imports/ikon/chatgpt-ikon-mutasi-*.png`. ImageGen bawaan memakai prompt bersama bergaya flat dengan kontur hitam tebal, palet jenuh, dan tanpa teks. Simbolnya berupa panah naik, panah turun, sinar, tengkorak, faset kristal, api, keping salju, batangan emas, dua mata, dan garis pelangi. Siluet dan pola tiap ikon dicek pada ukuran akhir dalam warna dan skala abu-abu.
+- **GPT-ON:** [Tutorial Pak Tani](../imports/chatgpt-strings-onboarding-20261227.md) memuat 11 langkah, target sorot, posisi panah, dan opsi lewati. Tampilkan langkah fitur terkait saat bisa diakses dan cek kode SEEDHUNT1 sebelum dipakai.
+- **GPT-DA:** [Tooltip alat](../imports/chatgpt-strings-deskripsi-alat-20261227.md) memuat 11 alat. Efek mengikuti brief; kelangkaan adalah usulan untuk ditinjau AG.
+- **GPT-AC:** [Pencapaian](../imports/chatgpt-strings-achievement-20261227.md) memuat 30 nama dan syarat dalam 5 kategori. Nominal hadiah per pencapaian menunggu keputusan balance AG.
+- Claude Code menangani UI ForgeGUI, pemasangan string, impor ikon dan uji Studio. Proofread lintas paket menunggu semua string terpasang.
+
+### 2026-12-27 — ChatGPT | Draft balance dan kode promo
+
+- **GPT-BT:** [Tabel data balance](../imports/chatgpt-data-balance-20261227.md) berisi 7 bibit × 4 kelangkaan, 7 hari hadiah login, 8 misi, 5 bracket, dan harga 8 alat. Peluang per bibit berjumlah 100%. Cek anggaran contoh mencakup koin dan berlian.
+- **GPT-KP:** [Kode promo](../imports/chatgpt-kode-promo-20261227.md) berisi 10 kode usulan beserta hadiah, durasi, dan batas global. SEEDHUNT1 diselaraskan dengan tutorial. Semua kode dibatasi sekali per pemain.
+- AG perlu menyelaraskan katalog Cabai/Naga, definisi ambang bracket, dan hadiah AG-D6 sebelum konversi konfigurasi. Claude Code menangani integrasi dan aktivasi kode.
+
+### 2026-12-27 — ChatGPT | Ronde 4
+
+- [Paket string lanjutan](../imports/chatgpt-strings-lanjutan-20261227.md) mencakup 82 key ID–EN untuk trade, cuaca, kompetisi, efek panen, pembelian, gifting, hutan, dan event. Delapan key lama digunakan ulang. Paket juga memuat 4 prompt ilustrasi dan arahan suasana audio untuk 6 area.
+- Aset dibuat dengan ImageGen bawaan bergaya stud-voxel. [Ikon game](../imports/ikon/chatgpt-ikon-game-20261227.png) berukuran 512 × 512 dengan judul SEED HUNT. Tiga thumbnail PNG berukuran 1920 × 1080 adalah [Kebun](../imports/ikon/chatgpt-thumbnail-kebun-20261227.png), [Mutasi](../imports/ikon/chatgpt-thumbnail-mutasi-20261227.png), dan [Hutan](../imports/ikon/chatgpt-thumbnail-hutan-20261227.png). Thumbnail Hutan disiapkan untuk teaser update Hutan.
+- Key, placeholder dan dimensi gambar sudah dicek. Claude Code menangani pemasangan string dan fitur serta publikasi aset. Arahan audio disiapkan untuk seleksi track. Proofread atas string yang sudah dipasang masih mengikuti Timeline.
+
+### ChatGPT | Ronde 6 — CSV dan dokumen QA
+
+- **GPT-LT:** [CSV lokalisasi](../imports/chatgpt-localization-table.csv) berisi 312 key unik dengan header Key, Source, Context, Example, id, en. Semua contoh placeholder terisi dan hasil baca balik cocok. Paket mencakup delapan file brief serta lokalisasi Fase 2 dan deskripsi bibit. Inggris ditambahkan untuk onboarding, tooltip, dan pencapaian yang semula hanya punya Indonesia. Nama dan deskripsi pencapaian punya key terpisah; Onboarding menggunakan ID langkah yang sudah ada.
+- CSV mengikuti format serah terima proyek. Untuk unggah ke Cloud Localization Table, isi `Source` dengan teks bahasa sumber, karena CSV serah terima memakai nilai `chatgpt-strings` sebagai penanda paket. Gunakan `Context` berupa path UI bila perlu untuk pencocokan otomatis. Lihat [dokumentasi LocalizationTable Roblox](https://create.roblox.com/docs/reference/engine/classes/LocalizationTable).
+- **GPT-TC:** [Checklist QA](../imports/chatgpt-test-cases-20261227.md) mencakup 76 skenario dari 19 sistem, masing-masing happy path, edge, error, dan concurrency.
+- **GPT-EB:** [Daftar edge case](../imports/chatgpt-edge-cases-20261227.md) mencakup 57 risiko beserta penyebab dan pencegahan. Skenario dan temuan potensial untuk staging; eksekusi tes dan impor cloud masih menunggu Claude Code.
+
+### 2026-12-28 — ChatGPT | Ronde 7
+
+- **GPT-AM:** [Pemetaan aset](../imports/chatgpt-asset-mapping-20261228.md) merangkum 36 model dan 36 ID unik dari manifest, dengan kategori dan penggunaan. Lokasi MapLayout mengikuti draft. Hak akses dan tampilan menunggu verifikasi Studio.
+- **GPT-GP:** [Daftar produk](../imports/chatgpt-gamepass-devproduct-20261228.md) mencakup tiga Game Pass, tiga Developer Product di katalog, satu jalur receipt alternatif, dan dua paket berlian dari rencana UI. Harga Robux berupa usulan dan ID draft masih placeholder. Paket Ramuan dan jalur alternatif Petak Ekstra perlu diselaraskan dengan manfaat yang benar-benar diberikan.
+- **GPT-PF:** [Proofread draf](../imports/chatgpt-proofread-20261228.md) mencakup 208 key, 28 entri ber-placeholder yang cocok, 104 key yang belum masuk, 71 sumber EN yang masih berisi Indonesia, dan 16 koreksi teks. Claude Code menangani sinkronisasi dan pengecekan di UI.
+
+### 2026-12-28 — ChatGPT | Ronde 8 dan Batch CC-GPT
+
+- **Redo ikon mutasi:** Sepuluh PNG lama di `imports/ikon/chatgpt-ikon-mutasi-*.png` diganti versi ImageGen flat berwarna jenuh, dengan outline hitam serta simbol unik. Dimensi 64 × 64 dan transparansi diperiksa. [Pratinjau 2 × 5](../imports/chatgpt-preview-ikon-mutasi-20261228.png)
+- **CC-1n:** [Laporan buta warna](../imports/chatgpt-colorblind-check-20261228.md) dan [lembar simulasi](../imports/chatgpt-simulasi-ikon-mutasi-20261228.png) memuat grayscale, protanopia, deuteranopia, dan tritanopia pada ukuran 64 px. Bentuk masih berbeda pada latar krem uji.
+- **CC-1c:** [Rencana upload 31 gambar](../imports/chatgpt-icon-upload-plan-20261228.md) mencakup 27 gambar in-game dan 4 aset publikasi.
+- **CC-5b:** [Arahan audio](../imports/chatgpt-audio-ids-20261228.md) memberi 9 kandidat pencarian dengan target durasi. ID menunggu pilihan dan pengecekan izin di pengalaman.
+- Upload gambar dan uji tampilan Studio menunggu tim integrasi. Lembar preview dan simulasi digunakan untuk QA dan berada di luar 31 gambar rencana upload.
+
+### 2026-12-28 — ChatGPT | Ronde 9 — Harga Robux
+
+- [Harga final dan tabel ID](../imports/chatgpt-gamepass-final-20261228.md) memuat sembilan keputusan harga, delapan baris ID kosong, serta nama dan deskripsi produk ID–EN. Rasio harga unit berlian tertinggi terhadap terendah 1,63×, di bawah batas 2×.
+- Produk awal untuk staging adalah tiga pass dan paket 100/500 berlian. Paket Ramuan menunggu pilihan isi, Petak Ekstra memakai satu jalur penjualan, dan paket 1.000/5.000 menunggu jadwal rilis serta dukungan katalog dan receipt. Pembuatan produk dan pengisian ID aktual masih menunggu Creator Hub.
+
+### 2026-12-28 — ChatGPT | Ronde 10 — Audit key UI dan onboarding
+
+- [Audit kebutuhan key](../imports/chatgpt-key-hilang-20261228.md) memetakan 17 layar ForgeGUI dan label umum. Ada 107 key baru dengan teks ID–EN.
+- [CSV lokalisasi v2](../imports/chatgpt-localization-table-v2-20261228.csv) berisi 419 key unik. Semua 312 baris versi pertama dipertahankan, dan CSV lulus pengecekan header, duplikat, placeholder, serta baca ulang keenam kolom.
+- [Tutorial Pak Tani](../imports/chatgpt-strings-onboarding-20261227.md) memuat alur awal dua tahap dan 5 langkah bertanda BARU. Timer membaca durasi dari game. Contoh Wortel awal adalah 30 detik.
+- Claude Code menghubungkan key ke UI dan menguji ukuran teks, timer, serta target panah di staging.

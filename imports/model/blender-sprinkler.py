@@ -1,196 +1,150 @@
 """
-Blender 4.x script: low-poly Sprinkler for Seed Hunt (Fase 2).
-Specs from docs/panduan-delegasi.md:
-- Short cylinder on the ground, 3 curved pipes going up, water spray (small light-blue cone) at each pipe tip
-- Total height: 2 Blender units (= 2 Roblox studs)
-- Origin at bottom center (0, 0, 0), all transforms applied
-- Solid colors only (no image textures), <= 10,000 triangles
-- Export FBX: blender-sprinkler.fbx in the same directory as this script
+Blender 5.x/4.x script: Sprinkler — Ronde 2 (Chibi Faceted Cartoon).
+- Tiang pendek (#808080) + kepala penyiram bulat + aksen daun/oranye kartun
+- ±1.5 stud tinggi, flat shading, sudut tumpul, origin center bottom, <= 200 tri
+- Export: imports/model/blender-sprinkler.fbx
 """
 
 import math
 import os
 import bpy
 import bmesh
-from mathutils import Vector, Matrix
+from mathutils import Vector, Matrix, Euler
+
+
+def hex_rgba(h: str) -> tuple[float, float, float, float]:
+    h = h.lstrip("#")
+    vals = [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in vals]
+    return (lin[0], lin[1], lin[2], 1.0)
 
 
 PALETTE = {
-    "base": (0.28, 0.30, 0.34, 1.0),     # dark metal base
-    "pipe": (0.69, 0.48, 0.29, 1.0),     # #B07A4A warm brass/wood accent
-    "accent": (1.00, 0.60, 0.24, 1.0),   # #FF9A3C Seed Hunt orange ring
-    "water": (0.56, 0.83, 1.00, 1.0),    # #8FD3FF light blue spray cone
+    "metal": hex_rgba("#808080"),
+    "orange": hex_rgba("#FF9A3C"),
+    "leaf": hex_rgba("#4CAF50"),
 }
+
+
+def clear_scene() -> None:
+    for obj in list(bpy.data.objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
+    for mesh in list(bpy.data.meshes):
+        if mesh.users == 0:
+            bpy.data.meshes.remove(mesh)
+    for mat in list(bpy.data.materials):
+        if mat.users == 0:
+            bpy.data.materials.remove(mat)
 
 
 def make_material(name: str, rgba: tuple[float, float, float, float]) -> bpy.types.Material:
     mat = bpy.data.materials.new(name=name)
-    mat.use_nodes = True
+    if mat.node_tree is None:
+        mat.use_nodes = True
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     if bsdf:
         bsdf.inputs["Base Color"].default_value = rgba
-        bsdf.inputs["Roughness"].default_value = 0.6
+        bsdf.inputs["Roughness"].default_value = 0.85
+        if "Specular IOR Level" in bsdf.inputs:
+            bsdf.inputs["Specular IOR Level"].default_value = 0.08
     return mat
 
 
-def add_curved_pipe(bm: bmesh.types.BMesh, angle_rad: float, mat_index: int, segs: int = 8, tube_sides: int = 8, radius: float = 0.065) -> tuple[Vector, Vector]:
-    """Build one curved pipe from the center hub outward/upward and return tip position."""
-    # Path in local RZ plane: starts at hub (r=0.10, z=0.55) and curves up-out to (r=0.58, z=1.18)
-    points = []
-    for i in range(segs + 1):
-        t = i / segs
-        # Quarter-arc bend outward then slightly upward
-        r = 0.10 + 0.48 * math.sin(t * math.pi * 0.5)
-        z = 0.55 + 0.63 * (1.0 - math.cos(t * math.pi * 0.5))
-        x = r * math.cos(angle_rad)
-        y = r * math.sin(angle_rad)
-        points.append(Vector((x, y, z)))
-
-    rings = []
-    for i, pt in enumerate(points):
-        if i == 0:
-            tangent = (points[1] - points[0]).normalized()
-        elif i == len(points) - 1:
-            tangent = (points[-1] - points[-2]).normalized()
-        else:
-            tangent = (points[i + 1] - points[i - 1]).normalized()
-
-        up_ref = Vector((0, 0, 1)) if abs(tangent.z) < 0.9 else Vector((1, 0, 0))
-        binorm = tangent.cross(up_ref).normalized()
-        norm = binorm.cross(tangent).normalized()
-
-        ring = []
-        for s in range(tube_sides):
-            a = 2.0 * math.pi * s / tube_sides
-            offset = (binorm * math.cos(a) + norm * math.sin(a)) * radius
-            ring.append(bm.verts.new(pt + offset))
-        rings.append(ring)
-
-    for i in range(len(rings) - 1):
-        r0, r1 = rings[i], rings[i + 1]
-        for s in range(tube_sides):
-            ns = (s + 1) % tube_sides
-            f = bm.faces.new((r0[s], r0[ns], r1[ns], r1[s]))
+def add_cone(
+    bm: bmesh.types.BMesh,
+    center: Vector,
+    r1: float,
+    r2: float,
+    depth: float,
+    segments: int,
+    mat_index: int,
+    rot_euler: tuple[float, float, float] = (0.0, 0.0, 0.0),
+) -> None:
+    mat = Matrix.Translation(center) @ Euler(rot_euler, "XYZ").to_matrix().to_4x4()
+    res = bmesh.ops.create_cone(
+        bm, cap_ends=True, cap_tris=False, segments=segments,
+        radius1=r1, radius2=r2, depth=depth, matrix=mat,
+    )
+    for v in res["verts"]:
+        for f in v.link_faces:
             f.material_index = mat_index
 
-    cap = bm.faces.new(rings[-1])
-    cap.material_index = mat_index
-    return points[-1], (points[-1] - points[-2]).normalized()
 
-
-def build_sprinkler() -> bpy.types.Object:
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-
-    mesh = bpy.data.meshes.new("SprinklerMesh")
-    obj = bpy.data.objects.new("Sprinkler", mesh)
-    bpy.context.collection.objects.link(obj)
-    bpy.context.view_layer.objects.active = obj
-
-    mats = [
-        make_material("SprinklerBase", PALETTE["base"]),
-        make_material("SprinklerPipe", PALETTE["pipe"]),
-        make_material("SprinklerAccent", PALETTE["accent"]),
-        make_material("SprinklerWater", PALETTE["water"]),
-    ]
-    for m in mats:
-        obj.data.materials.append(m)
-
-    bm = bmesh.new()
-
-    # 1. Short ground base cylinder (z: 0.0 -> 0.35, radius 0.48)
-    res = bmesh.ops.create_cone(
-        bm, cap_ends=True, cap_tris=False, segments=12,
-        radius1=0.48, radius2=0.44, depth=0.35,
-        matrix=Matrix.Translation((0, 0, 0.175)),
-    )
-    for v in res["verts"]:
-        for f in v.link_faces:
-            f.material_index = 0
-
-    # 2. Orange accent collar (z: 0.35 -> 0.45, radius 0.34)
-    res = bmesh.ops.create_cone(
-        bm, cap_ends=True, cap_tris=False, segments=12,
-        radius1=0.34, radius2=0.30, depth=0.10,
-        matrix=Matrix.Translation((0, 0, 0.40)),
-    )
-    for v in res["verts"]:
-        for f in v.link_faces:
-            f.material_index = 2
-
-    # 3. Central vertical stem (z: 0.45 -> 0.85, radius 0.14)
-    res = bmesh.ops.create_cone(
-        bm, cap_ends=True, cap_tris=False, segments=10,
-        radius1=0.15, radius2=0.13, depth=0.40,
-        matrix=Matrix.Translation((0, 0, 0.65)),
-    )
-    for v in res["verts"]:
-        for f in v.link_faces:
-            f.material_index = 1
-
-    # 4. Top cap (z: 0.85 -> 0.98)
-    res = bmesh.ops.create_cone(
-        bm, cap_ends=True, cap_tris=False, segments=10,
-        radius1=0.16, radius2=0.06, depth=0.13,
-        matrix=Matrix.Translation((0, 0, 0.915)),
-    )
-    for v in res["verts"]:
-        for f in v.link_faces:
-            f.material_index = 2
-
-    # 5. Three curved pipes + water spray cones (reaching total height 2.0)
-    spray_len = 0.82  # combined with tip z~1.18 -> max z <= 2.0
-    for k in range(3):
-        ang = k * (2.0 * math.pi / 3.0)
-        tip, dir_vec = add_curved_pipe(bm, ang, mat_index=1)
-        # Water cone: apex near pipe tip, wider flare outward/upward
-        rot = dir_vec.to_track_quat("Z", "Y").to_matrix().to_4x4()
-        center = tip + dir_vec * (spray_len * 0.5 + 0.02)
-        res = bmesh.ops.create_cone(
-            bm, cap_ends=True, cap_tris=False, segments=10,
-            radius1=0.05, radius2=0.26, depth=spray_len,
-            matrix=Matrix.Translation(center) @ rot,
-        )
-        for v in res["verts"]:
-            for f in v.link_faces:
-                f.material_index = 3
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(mesh)
-    bm.free()
-
-    # Snap bottom to z=0 and scale uniformly so total height is exactly 2.0 studs
+def finalize_and_export(obj: bpy.types.Object, out_dir: str, filename: str, max_tris: int) -> dict:
+    for p in obj.data.polygons:
+        p.use_smooth = False
     bpy.context.view_layer.update()
+    xs = [v.co.x for v in obj.data.vertices]
+    ys = [v.co.y for v in obj.data.vertices]
     zs = [v.co.z for v in obj.data.vertices]
-    min_z, max_z = min(zs), max(zs)
-    height = max_z - min_z
-    scale_factor = 2.0 / height
+    cx, cy, min_z = (min(xs) + max(xs)) * 0.5, (min(ys) + max(ys)) * 0.5, min(zs)
     for v in obj.data.vertices:
-        v.co.x *= scale_factor
-        v.co.y *= scale_factor
-        v.co.z = (v.co.z - min_z) * scale_factor
+        v.co.x -= cx
+        v.co.y -= cy
+        v.co.z -= min_z
 
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
     tris = sum(max(0, len(p.vertices) - 2) for p in obj.data.polygons)
-    final_zs = [v.co.z for v in obj.data.vertices]
-    assert tris <= 10000, f"Too many triangles: {tris}"
-    assert abs(min(final_zs)) < 1e-4 and abs(max(final_zs) - 2.0) < 1e-4, "Height/origin mismatch"
-    print(f"Sprinkler built: {tris} triangles, height={max(final_zs):.3f}")
-    return obj
+    xs = [v.co.x for v in obj.data.vertices]
+    ys = [v.co.y for v in obj.data.vertices]
+    zs = [v.co.z for v in obj.data.vertices]
+    assert tris <= max_tris, f"{obj.name} too many tris: {tris} > {max_tris}"
+    assert abs(min(zs)) < 1e-4, f"{obj.name} origin not at bottom"
+
+    out_path = os.path.join(out_dir, filename)
+    bpy.ops.export_scene.fbx(filepath=out_path, use_selection=True, apply_scale_options="FBX_SCALE_ALL")
+    info = {
+        "file": filename,
+        "tris": tris,
+        "size": [round(max(xs) - min(xs), 2), round(max(ys) - min(ys), 2), round(max(zs), 2)],
+    }
+    print(f"{obj.name}: {tris} tris, size={info['size']} -> {out_path}")
+    return info
+
+
+def build(out_dir: str) -> dict:
+    clear_scene()
+    mesh = bpy.data.meshes.new("SprinklerMesh")
+    obj = bpy.data.objects.new("Sprinkler", mesh)
+    bpy.context.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+
+    obj.data.materials.append(make_material("SprinklerGrey", PALETTE["metal"]))
+    obj.data.materials.append(make_material("SprinklerOrange", PALETTE["orange"]))
+    obj.data.materials.append(make_material("SprinklerGreen", PALETTE["leaf"]))
+
+    bm = bmesh.new()
+    # Alas hijau bulat gemuk (8-sisi = 28 tri)
+    add_cone(bm, Vector((0.0, 0.0, 0.11)), 0.48, 0.40, 0.22, segments=8, mat_index=2)
+    # Tiang pendek abu (6-sisi = 20 tri)
+    add_cone(bm, Vector((0.0, 0.0, 0.58)), 0.16, 0.14, 0.76, segments=6, mat_index=0)
+    # Cincin leher oranye (6-sisi = 20 tri)
+    add_cone(bm, Vector((0.0, 0.0, 0.96)), 0.24, 0.24, 0.14, segments=6, mat_index=1)
+    # Kepala penyiram bulat (icosphere sub=1 = 20 tri)
+    res_h = bmesh.ops.create_icosphere(
+        bm, subdivisions=1, radius=1.0,
+        matrix=Matrix.Translation((0.0, 0.0, 1.24)) @ Matrix.Diagonal((0.32, 0.32, 0.26, 1.0)),
+    )
+    for v in res_h["verts"]:
+        for f in v.link_faces:
+            f.material_index = 0
+    # 4 nosel penyemprot miring oranye di sisi kepala (4 x 16 = 64 tri; total 152 <= 200)
+    for i in range(4):
+        ang = math.radians(i * 90.0 + 45.0)
+        pos = Vector((math.cos(ang) * 0.34, math.sin(ang) * 0.34, 1.26))
+        add_cone(bm, pos, 0.07, 0.11, 0.22, segments=5, mat_index=1, rot_euler=(0.0, math.radians(65), ang))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    return finalize_and_export(obj, out_dir, "blender-sprinkler.fbx", max_tris=200)
 
 
 def main() -> None:
-    build_sprinkler()
-    out_dir = os.path.dirname(os.path.abspath(__file__))
-    out_path = os.path.join(out_dir, "blender-sprinkler.fbx")
-    bpy.ops.export_scene.fbx(
-        filepath=out_path,
-        use_selection=True,
-        apply_scale_options="FBX_SCALE_ALL",
-    )
-    print(f"Exported: {out_path}")
+    build(os.path.dirname(os.path.abspath(__file__)))
 
 
 if __name__ == "__main__":

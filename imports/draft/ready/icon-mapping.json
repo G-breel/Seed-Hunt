@@ -1,0 +1,191 @@
+{
+  "total": 31,
+  "icons": [
+    {
+      "file": "chatgpt-ikon-bibit-cabai-20261227.png",
+      "usage": "Ikon bibit Cabai di toko bibit, hotbar, dan tas",
+      "uploadAs": "Image",
+      "displayName": "ikon-bibit-cabai"
+    },
+    {
+      "file": "chatgpt-ikon-bibit-jagung-20261227.png",
+      "usage": "Ikon bibit Jagung di toko bibit, hotbar, dan tas",
+      "uploadAs": "Image",
+      "displayName": "ikon-bibit-jagung"
+    },
+    {
+      "file": "chatgpt-ikon-bibit-labu-20261227.png",
+      "usage": "Ikon bibit Labu di toko bibit, hotbar, dan tas",
+      "uploadAs": "Image",
+      "displayName": "ikon-bibit-labu"
+    },
+    {
+      "file": "chatgpt-ikon-bibit-semangka-20261227.png",
+      "usage": "Ikon bibit Semangka di toko bibit, hotbar, dan tas",
+      "uploadAs": "Image",
+      "displayName": "ikon-bibit-semangka"
+    },
+    {
+      "file": "chatgpt-ikon-bibit-stroberi-20261227.png",
+      "usage": "Ikon bibit Stroberi di toko bibit, hotbar, dan tas",
+      "uploadAs": "Image",
+      "displayName": "ikon-bibit-stroberi"
+    },
+    {
+      "file": "chatgpt-ikon-bibit-tomat-20261227.png",
+      "usage": "Ikon bibit Tomat di toko bibit, hotbar, dan tas",
+      "uploadAs": "Image",
+      "displayName": "ikon-bibit-tomat"
+    },
+    {
+      "file": "chatgpt-ikon-bibit-wortel-20261227.png",
+      "usage": "Ikon bibit Wortel di toko bibit, hotbar, dan tas",
+      "uploadAs": "Image",
+      "displayName": "ikon-bibit-wortel"
+    },
+    {
+      "file": "chatgpt-ikon-diamond-20261227.png",
+      "usage": "Ikon mata uang Diamond di HUD, hadiah, dan cash shop",
+      "uploadAs": "Image",
+      "displayName": "ikon-diamond"
+    },
+    {
+      "file": "chatgpt-ikon-game-20261227.png",
+      "usage": "Ikon utama game Seed Hunt (512x512, Creator Dashboard / UI splash)",
+      "uploadAs": "Image",
+      "displayName": "ikon-game-seed-hunt"
+    },
+    {
+      "file": "chatgpt-ikon-gear-20261227.png",
+      "usage": "Ikon tombol Pengaturan di navigasi HUD",
+      "uploadAs": "Image",
+      "displayName": "ikon-nav-gear"
+    },
+    {
+      "file": "chatgpt-ikon-kaleng-siram-20261227.png",
+      "usage": "Ikon alat Kaleng Siram di toko alat dan inventori",
+      "uploadAs": "Image",
+      "displayName": "ikon-alat-kaleng-siram"
+    },
+    {
+      "file": "chatgpt-ikon-koin-emas-20261227.png",
+      "usage": "Ikon mata uang Koin di HUD, toko, dan lapak jual",
+      "uploadAs": "Image",
+      "displayName": "ikon-koin-emas"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-api.png",
+      "usage": "Badge ikon mutasi Api pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-api"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-bayangan.png",
+      "usage": "Badge ikon mutasi Bayangan pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-bayangan"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-beracun.png",
+      "usage": "Badge ikon mutasi Beracun pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-beracun"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-bercahaya.png",
+      "usage": "Badge ikon mutasi Bercahaya pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-bercahaya"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-emas.png",
+      "usage": "Badge ikon mutasi Emas pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-emas"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-es.png",
+      "usage": "Badge ikon mutasi Es/Beku pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-es"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-gigantisme.png",
+      "usage": "Badge ikon mutasi Gigantisme/Raksasa pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-gigantisme"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-kerdil.png",
+      "usage": "Badge ikon mutasi Kerdil pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-kerdil"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-kristal.png",
+      "usage": "Badge ikon mutasi Kristal pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-kristal"
+    },
+    {
+      "file": "chatgpt-ikon-mutasi-pelangi.png",
+      "usage": "Badge ikon mutasi Pelangi pada kartu tanaman dan Seed Index",
+      "uploadAs": "Image",
+      "displayName": "ikon-mutasi-pelangi"
+    },
+    {
+      "file": "chatgpt-ikon-potion-20261227.png",
+      "usage": "Ikon alat Potion di toko alat dan inventori",
+      "uploadAs": "Image",
+      "displayName": "ikon-alat-potion"
+    },
+    {
+      "file": "chatgpt-ikon-pupuk-20261227.png",
+      "usage": "Ikon alat Pupuk di toko alat dan inventori",
+      "uploadAs": "Image",
+      "displayName": "ikon-alat-pupuk"
+    },
+    {
+      "file": "chatgpt-ikon-sprinkler-20261227.png",
+      "usage": "Ikon alat Sprinkler di toko alat dan inventori",
+      "uploadAs": "Image",
+      "displayName": "ikon-alat-sprinkler"
+    },
+    {
+      "file": "chatgpt-ikon-tas-20261227.png",
+      "usage": "Ikon tombol Tas/Inventori di navigasi HUD",
+      "uploadAs": "Image",
+      "displayName": "ikon-nav-tas"
+    },
+    {
+      "file": "chatgpt-ikon-toko-20261227.png",
+      "usage": "Ikon tombol Toko di navigasi HUD",
+      "uploadAs": "Image",
+      "displayName": "ikon-nav-toko"
+    },
+    {
+      "file": "chatgpt-ikon-tutup-20261227.png",
+      "usage": "Ikon tombol Tutup (X) pada modal UI",
+      "uploadAs": "Image",
+      "displayName": "ikon-nav-tutup"
+    },
+    {
+      "file": "chatgpt-thumbnail-hutan-20261227.png",
+      "usage": "Thumbnail halaman pengalaman Roblox — area Hutan (1920x1080)",
+      "uploadAs": "Image",
+      "displayName": "thumbnail-seed-hunt-hutan"
+    },
+    {
+      "file": "chatgpt-thumbnail-kebun-20261227.png",
+      "usage": "Thumbnail halaman pengalaman Roblox — area Kebun (1920x1080)",
+      "uploadAs": "Image",
+      "displayName": "thumbnail-seed-hunt-kebun"
+    },
+    {
+      "file": "chatgpt-thumbnail-mutasi-20261227.png",
+      "usage": "Thumbnail halaman pengalaman Roblox — fitur Mutasi (1920x1080)",
+      "uploadAs": "Image",
+      "displayName": "thumbnail-seed-hunt-mutasi"
+    }
+  ]
+}

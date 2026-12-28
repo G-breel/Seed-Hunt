@@ -98,6 +98,9 @@ local function harvest(plant: Instance)
 		table.insert(names, Strings.t("band_" .. band) .. kg)
 	end
 	if #names == 0 then
+		if position then
+			Effects.reveal(nil, position, {}, false, "N")
+		end
 		return
 	end
 	if position then

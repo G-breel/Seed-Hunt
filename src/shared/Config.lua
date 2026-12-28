@@ -43,6 +43,7 @@ Config.PlantMargin = 1
 Config.RenderDistance = 160
 Config.LahanCount = 6
 Config.RestockSeconds = 300
+Config.CompetitionAnchor = 1798290000 -- deadlineAwal: Sabtu 26 Des 2026 13:00 UTC; jangan diubah setelah rilis (indeks minggu bergeser)
 Config.OfflineCap = 43200 -- detik tumbuh maksimum saat offline
 Config.RateLimit = 10 -- panggilan per detik per Remote
 Config.MaxBuy = 10
@@ -63,6 +64,7 @@ Config.Mutations = {
 Config.MutOrder = { "basah", "beku", "listrik", "bintang", "emas", "pelangi" }
 Config.ChanceEmas = 1 / 500
 Config.ChancePelangi = 1 / 5000
+Config.MaxMut = 3 -- mutasi maksimum per tanaman; data lama yang lebih tetap sah
 Config.BandFactor = { N = 1, B = 1.5, R = 3 } :: { [string]: number }
 Config.MaxEmitters = 20
 Config.Sounds = { mut = "rbxassetid://127925310892841", rare = "rbxassetid://4757565956" } -- free Creator Store: "Game Collect 1", "TaDa"
@@ -85,6 +87,10 @@ function Config.AddMut(entry: any, mutId: string): boolean
 	if not Config.Mutations[mutId] or m[mutId] then return false end
 	if mutId == "basah" and m.beku then return false end
 	if mutId == "emas" and m.pelangi then return false end
+	local replaces = (mutId == "beku" and m.basah) or (mutId == "pelangi" and m.emas)
+	local n = 0
+	for _ in m do n += 1 end
+	if not replaces and n >= Config.MaxMut then return false end
 	if mutId == "beku" then m.basah = nil end
 	if mutId == "pelangi" then m.emas = nil end
 	m[mutId] = true
@@ -228,6 +234,8 @@ do
 	assert(not Config.AddMut(frozen, "basah") and not frozen.m.basah, "basah menimpa beku")
 	local wet: any = { m = { basah = true } }
 	assert(Config.AddMut(wet, "beku") and wet.m.beku and not wet.m.basah, "beku tidak menghapus basah")
+	local full: any = { m = { basah = true, listrik = true, emas = true } }
+	assert(not Config.AddMut(full, "bintang") and Config.AddMut(full, "beku") and Config.MutKey(full.m) == "beku+listrik+emas", "batas tumpukan mutasi salah")
 end
 
 return Config

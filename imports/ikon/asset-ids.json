@@ -1,0 +1,169 @@
+{
+  "creatorUserId": "7416576273",
+  "creatorName": "g_breel",
+  "assetType": "Image",
+  "total": 23,
+  "icons": {
+    "koin": {
+      "assetId": "86542777663326",
+      "rbxassetid": "rbxassetid://86542777663326",
+      "file": "chatgpt-ikon-koin-emas-20261227.png",
+      "category": "ui",
+      "moderationState": "Approved"
+    },
+    "diamond": {
+      "assetId": "130490959423932",
+      "rbxassetid": "rbxassetid://130490959423932",
+      "file": "chatgpt-ikon-diamond-20261227.png",
+      "category": "ui",
+      "moderationState": "Approved"
+    },
+    "toko": {
+      "assetId": "84031310093888",
+      "rbxassetid": "rbxassetid://84031310093888",
+      "file": "chatgpt-ikon-toko-20261227.png",
+      "category": "ui",
+      "moderationState": "Approved"
+    },
+    "tas": {
+      "assetId": "111506090544212",
+      "rbxassetid": "rbxassetid://111506090544212",
+      "file": "chatgpt-ikon-tas-20261227.png",
+      "category": "ui",
+      "moderationState": "Approved"
+    },
+    "gear": {
+      "assetId": "136147292115035",
+      "rbxassetid": "rbxassetid://136147292115035",
+      "file": "chatgpt-ikon-gear-20261227.png",
+      "category": "ui",
+      "moderationState": "Approved"
+    },
+    "tutup": {
+      "assetId": "92067976590523",
+      "rbxassetid": "rbxassetid://92067976590523",
+      "file": "chatgpt-ikon-tutup-20261227.png",
+      "category": "ui",
+      "moderationState": "Approved"
+    },
+    "wortel": {
+      "assetId": "88475325543681",
+      "rbxassetid": "rbxassetid://88475325543681",
+      "file": "chatgpt-ikon-bibit-wortel-20261227.png",
+      "category": "seed",
+      "moderationState": "Approved"
+    },
+    "tomat": {
+      "assetId": "134241310734389",
+      "rbxassetid": "rbxassetid://134241310734389",
+      "file": "chatgpt-ikon-bibit-tomat-20261227.png",
+      "category": "seed",
+      "moderationState": "Approved"
+    },
+    "jagung": {
+      "assetId": "138343177639800",
+      "rbxassetid": "rbxassetid://138343177639800",
+      "file": "chatgpt-ikon-bibit-jagung-20261227.png",
+      "category": "seed",
+      "moderationState": "Approved"
+    },
+    "stroberi": {
+      "assetId": "127406950810336",
+      "rbxassetid": "rbxassetid://127406950810336",
+      "file": "chatgpt-ikon-bibit-stroberi-20261227.png",
+      "category": "seed",
+      "moderationState": "Approved"
+    },
+    "labu": {
+      "assetId": "133294627636324",
+      "rbxassetid": "rbxassetid://133294627636324",
+      "file": "chatgpt-ikon-bibit-labu-20261227.png",
+      "category": "seed",
+      "moderationState": "Approved"
+    },
+    "semangka": {
+      "assetId": "113382967151007",
+      "rbxassetid": "rbxassetid://113382967151007",
+      "file": "chatgpt-ikon-bibit-semangka-20261227.png",
+      "category": "seed",
+      "moderationState": "Approved"
+    },
+    "cabai": {
+      "assetId": "136062853531472",
+      "rbxassetid": "rbxassetid://136062853531472",
+      "file": "chatgpt-ikon-bibit-cabai-20261227.png",
+      "category": "seed",
+      "moderationState": "Approved"
+    },
+    "gigantisme": {
+      "assetId": "102076878958069",
+      "rbxassetid": "rbxassetid://102076878958069",
+      "file": "chatgpt-ikon-mutasi-gigantisme.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    },
+    "kerdil": {
+      "assetId": "126005583088165",
+      "rbxassetid": "rbxassetid://126005583088165",
+      "file": "chatgpt-ikon-mutasi-kerdil.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    },
+    "bercahaya": {
+      "assetId": "130772876529283",
+      "rbxassetid": "rbxassetid://130772876529283",
+      "file": "chatgpt-ikon-mutasi-bercahaya.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    },
+    "beracun": {
+      "assetId": "120103353088928",
+      "rbxassetid": "rbxassetid://120103353088928",
+      "file": "chatgpt-ikon-mutasi-beracun.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    },
+    "kristal": {
+      "assetId": "112693915469309",
+      "rbxassetid": "rbxassetid://112693915469309",
+      "file": "chatgpt-ikon-mutasi-kristal.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    },
+    "api": {
+      "assetId": "91358025728449",
+      "rbxassetid": "rbxassetid://91358025728449",
+      "file": "chatgpt-ikon-mutasi-api.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    },
+    "es": {
+      "assetId": "109841990244439",
+      "rbxassetid": "rbxassetid://109841990244439",
+      "file": "chatgpt-ikon-mutasi-es.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    },
+    "emas": {
+      "assetId": "137820496908532",
+      "rbxassetid": "rbxassetid://137820496908532",
+      "file": "chatgpt-ikon-mutasi-emas.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    },
+    "bayangan": {
+      "assetId": "128123386625748",
+      "rbxassetid": "rbxassetid://128123386625748",
+      "file": "chatgpt-ikon-mutasi-bayangan.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    },
+    "pelangi": {
+      "assetId": "119488222978806",
+      "rbxassetid": "rbxassetid://119488222978806",
+      "file": "chatgpt-ikon-mutasi-pelangi.png",
+      "category": "mutation",
+      "moderationState": "Approved"
+    }
+  }
+}
